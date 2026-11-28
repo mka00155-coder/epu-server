@@ -17,7 +17,7 @@ const pool = new Pool({
   // Neon پێویستی بە SSL هەیە. بۆ داتابەیسی ناوخۆیی (تاقیکردنەوە) دەتوانیت DATABASE_SSL=false دابنێیت.
   ssl: process.env.DATABASE_SSL === 'false' ? false : { rejectUnauthorized: false }
 });
-const SERVER_VERSION = '3.7.0';   // کڵاینت بەمە دەزانێت server.js نوێیە (ئەگەر نەبێت ئاگادارکردنەوە نیشان دەدات)
+const SERVER_VERSION = '3.7.1';   // کڵاینت بەمە دەزانێت server.js نوێیە (ئەگەر نەبێت ئاگادارکردنەوە نیشان دەدات)
 const app = express();
 app.set('trust proxy', 1);   // Render لە پشت proxy یەوەیە — بۆ زانینی IPی ڕاستەقینە (سنووری هەوڵی لۆگین)
 
@@ -444,7 +444,7 @@ const uiEnum = (v, list) => list.includes(v) ? v : '';
 const uiText = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 const uiColors = (src, keys) => { const o = {}; keys.forEach(k => { const c = uiColor(src && src[k]); if (c) o[k] = c; }); return o; };
 // v3.7: قەبارە و ثیمی خشتە — هەمان سنوورەکانی پێشکەوتووی کڵاینت (UIX.norm). تەنها ئەگەر لە بنەڕەت جیاواز بن دەخرێنە ناو ڕێکخستنەکان.
-const UI_MAIN_NUMS = { nameScale: [60, 200, 100, 1], headScale: [70, 140, 100, 1], numW: [6, 20, 0, 0.5], nameW: [40, 120, 0, 0.5], rowH: [8, 30, 0, 0.5], rows: [6, 16, 0, 1], lineW: [1, 4, 0, 1], outerW: [1, 6, 0, 1] };
+const UI_MAIN_NUMS = { nameScale: [60, 200, 100, 1], headScale: [70, 140, 100, 1], numW: [6, 20, 0, 0.5], nameW: [40, 120, 0, 0.5], rowH: [8, 40, 0, 0.5], rows: [4, 24, 0, 1], lineW: [1, 4, 0, 1], outerW: [1, 6, 0, 1] };
 const UI_SCHED_NUMS = { nameScale: [60, 160, 100, 1], numW: [4, 16, 0, 1], nameW: [20, 50, 0, 1], chkW: [8, 20, 0, 1] };
 const UI_MAIN_THEMES = ['epu', 'minimal', 'zebra', 'bold', 'ocean', 'emerald', 'royal', 'gold', 'slate', 'crimson', 'sunset', 'ink', 'double', 'pastel'];
 const UI_SCHED_THEMES = ['ocean', 'emerald', 'royal', 'crimson', 'slate', 'sunset', 'ink'];
@@ -969,7 +969,7 @@ function cleanSheetConfig(input, cur) {
     const d = [...new Set(b.days.map(Number).filter(x => Number.isInteger(x) && x >= 0 && x <= 6))].sort((x, y) => x - y);
     if (d.length) out.days = d;
   }
-  if (b.rowsPerPage != null) { const n = parseInt(b.rowsPerPage, 10); if (Number.isInteger(n)) out.rowsPerPage = Math.min(14, Math.max(6, n)); }
+  if (b.rowsPerPage != null) { const n = parseInt(b.rowsPerPage, 10); if (Number.isInteger(n)) out.rowsPerPage = Math.min(20, Math.max(4, n)); }
   if (typeof b.showBuilding === 'boolean') out.showBuilding = b.showBuilding;
   if (b.digits === 'en' || b.digits === 'ar') out.digits = b.digits;
   if (typeof b.logo === 'string') {

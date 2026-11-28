@@ -17,7 +17,7 @@ const pool = new Pool({
   // Neon پێویستی بە SSL هەیە. بۆ داتابەیسی ناوخۆیی (تاقیکردنەوە) دەتوانیت DATABASE_SSL=false دابنێیت.
   ssl: process.env.DATABASE_SSL === 'false' ? false : { rejectUnauthorized: false }
 });
-const SERVER_VERSION = '3.5.0';   // کڵاینت بەمە دەزانێت server.js نوێیە (ئەگەر نەبێت ئاگادارکردنەوە نیشان دەدات)
+const SERVER_VERSION = '3.6.0';   // کڵاینت بەمە دەزانێت server.js نوێیە (ئەگەر نەبێت ئاگادارکردنەوە نیشان دەدات)
 const app = express();
 app.set('trust proxy', 1);   // Render لە پشت proxy یەوەیە — بۆ زانینی IPی ڕاستەقینە (سنووری هەوڵی لۆگین)
 
@@ -89,7 +89,7 @@ async function getSettings(withSecrets) {
   const out = { title: o.title || DEFAULT_SETTINGS.title, uniName: o.uniName || DEFAULT_SETTINGS.uniName,
            instName: o.instName || DEFAULT_SETTINGS.instName, showBadge: o.showBadge !== 'false',
            coverTitle: o.coverTitle || DEFAULT_SETTINGS.coverTitle,
-           coverSubtitle: o.coverSubtitle || DEFAULT_SETTINGS.coverSubtitle,
+           coverSubtitle: (o.coverSubtitle != null ? o.coverSubtitle : DEFAULT_SETTINGS.coverSubtitle),
            coverNote: (o.coverNote != null ? o.coverNote : DEFAULT_SETTINGS.coverNote),
            lastBackup: (o.lastBackup || ''),
            uniNameEn: (o.uniNameEn || DEFAULT_SETTINGS.uniNameEn),
@@ -356,6 +356,27 @@ app.get(['/', '/index.html'], (req, res) => {
   if (gz) { res.set('Content-Encoding', 'gzip'); return res.send(INDEX.gz); }
   res.send(INDEX.raw);
 });
+// لۆگۆی ماڵپەڕ: ئەگەر بەڕێوەبەری سەرەکی لۆگۆی خۆی دانابێت (ڕێکخستنەکان)، لێرەوە دەدرێت؛ نەک ئەوا فایلی بنەڕەتی public/logo.png.
+// هەمیشە دووبارە پشکنین (ETag) تا گۆڕینی لۆگۆ یەکسەر لە هەموو ئامێرەکان دەربکەوێت.
+let siteLogoCache; // undefined = هێشتا نەخوێندراوەتەوە · null = نییە · {buf,type,etag}
+async function loadSiteLogo() {
+  if (siteLogoCache !== undefined) return siteLogoCache;
+  const r = await q("SELECT value FROM settings WHERE key='site_logo'");
+  siteLogoCache = null;
+  const m = r[0] && /^data:(image\/(?:png|jpeg|webp|svg\+xml));base64,([A-Za-z0-9+/=]+)$/.exec(r[0].value || '');
+  if (m) { const buf = Buffer.from(m[2], 'base64'); siteLogoCache = { buf, type: m[1], etag: '"logo-' + crypto.createHash('sha1').update(buf).digest('hex').slice(0, 16) + '"' }; }
+  return siteLogoCache;
+}
+app.get('/logo.png', async (req, res, next) => {
+  try {
+    const L = await loadSiteLogo();
+    res.set('Cache-Control', 'no-cache');
+    if (!L) return next();
+    res.set({ 'Content-Type': L.type, 'ETag': L.etag, 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; sandbox" });
+    if (req.headers['if-none-match'] === L.etag) return res.status(304).end();
+    res.send(L.buf);
+  } catch (e) { next(); }
+});
 // فایلە جێگیرەکان (لۆگۆ...) — cache بۆ ١ ڕۆژ
 app.use(express.static(PUBLIC_DIR, { index: false, maxAge: '1d' }));
 
@@ -402,6 +423,135 @@ app.get('/api/me', h(async (req, res) => {
 /* ------------------------------ ڕێکخستنەکان ------------------------------ */
 // پێویستی بە لۆگین نییە (پەڕەی لۆگین ناوی زانکۆ پێویستە)، بەڵام کلیلی ImgBB تەنها بۆ ئەوانەی دەسەڵاتیان هەیە دەگەڕێتەوە.
 app.get('/api/settings', h(async (req, res) => { const u = await currentUserFrom(req); res.json(await getSettings(canSeeSecrets(u))); }));
+
+/* ==========================================================================
+   ڕێکخستنەکانی ڕووکار (v3.6) — ڕەنگ، فۆنت، قەبارە، تێکست، خشتەی چاپکراو، کارتی ID
+   هەموو شتێک لە یەک ڕیزی settings ('ui_config') دەپارێزرێت. هیچ خشتەیەکی داتا ناگۆڕدرێت.
+   پشکنینی توند: تەنها کلیلە ناسراوەکان، ڕەنگ #rrggbb، ژمارە لە ڕێژەی دیاریکراودا، فۆنت بە ناو.
+   ========================================================================== */
+const UI_COLOR_RE = /^#[0-9a-fA-F]{6}$/;
+const UI_FONT_RE = /^[A-Za-z0-9][A-Za-z0-9 \-]{1,38}$/;
+const UI_COLOR_KEYS = ['gold', 'teal', 'blue', 'navy', 'danger', 'bg', 'surface', 'text', 'muted', 'border'];
+const UI_PRINT_MAIN_COLORS = ['headBg', 'headColor', 'line', 'outer', 'zebra', 'titleColor'];
+const UI_SCHED_COLORS = ['navy', 'gold', 'zebra', 'grid'];
+const UI_CARD_COLORS = ['head', 'head2', 'strip', 'stripText', 'label', 'border'];
+const UI_COVER_COLORS = ['frame', 'accent', 'uni', 'inst', 'title', 'sub'];
+const UI_CARD_TEXT_KEYS = ['strip', 'lName', 'lDept', 'lBlood', 'lSpec', 'lBirth', 'eName', 'eDept', 'eSpec', 'eIssued', 'eExpires', 'eMobile'];
+const uiColor = v => (typeof v === 'string' && UI_COLOR_RE.test(v)) ? v.toLowerCase() : '';
+const uiFont = v => { v = typeof v === 'string' ? v.trim() : ''; return (v && UI_FONT_RE.test(v)) ? v : ''; };
+const uiNum = (v, min, max, def) => { const n = Number(v); return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.round(n))) : def; };
+const uiEnum = (v, list) => list.includes(v) ? v : '';
+const uiText = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+const uiColors = (src, keys) => { const o = {}; keys.forEach(k => { const c = uiColor(src && src[k]); if (c) o[k] = c; }); return o; };
+function uiDefaultConfig() {
+  return { v: 1, preset: 'default', fx: { glass: true, glow: true, aurora: true, grid: true },
+    ui: { font: '', zoom: 100, radius: '', density: '', shadow: '', motion: '', colors: { light: {}, dark: {} } },
+    texts: [], brand: { tabTitle: '' }, customCss: '',
+    print: { main: { font: '', scale: 100 }, sched: { font: '' }, cover: { font: '', scale: 100 } },
+    card: { font: '', scale: 100, texts: {} } };
+}
+function cleanUiConfig(raw) {
+  const r = (raw && typeof raw === 'object') ? raw : {};
+  const o = uiDefaultConfig();
+  o.preset = r.preset === '2099' ? '2099' : 'default';
+  const fx = r.fx || {};
+  ['glass', 'glow', 'aurora', 'grid'].forEach(k => { o.fx[k] = fx[k] !== false; });
+  const ui = r.ui || {};
+  o.ui.font = uiFont(ui.font);
+  o.ui.zoom = uiNum(ui.zoom, 85, 130, 100);
+  o.ui.radius = uiEnum(ui.radius, ['sharp', 'soft', 'round']);
+  o.ui.density = uiEnum(ui.density, ['compact', 'comfortable', 'spacious']);
+  o.ui.shadow = uiEnum(ui.shadow, ['none', 'soft', 'strong']);
+  o.ui.motion = uiEnum(ui.motion, ['off']);
+  const cols = ui.colors || {};
+  o.ui.colors.light = uiColors(cols.light, UI_COLOR_KEYS);
+  o.ui.colors.dark = uiColors(cols.dark, UI_COLOR_KEYS);
+  // تێکستەکان: [{f: تێکستی ئێستا, t: تێکستی نوێ, c: 1 = لە هەر شوێنێکی ناو تێکست (وەک ساڵ)}] — دووبارە و هەمان-بە-هەمان لادەبرێن
+  const seen = new Set();
+  (Array.isArray(r.texts) ? r.texts : []).forEach(x => {
+    if (o.texts.length >= 600 || !x) return;
+    const f = uiText(x.f, 160), t = uiText(x.t, 300);
+    if (!f || !t || f === t || seen.has(f)) return;
+    seen.add(f); o.texts.push(x.c ? { f, t, c: 1 } : { f, t });
+  });
+  o.brand.tabTitle = uiText(r.brand && r.brand.tabTitle, 90);
+  // CSSی تایبەت (پیشکەوتوو) — تەنها وەک تێکست دەخرێتە <style>؛ </style> لادەبرێت
+  o.customCss = String(r.customCss == null ? '' : r.customCss).replace(/<\/?style[^>]*>/gi, '').replace(/\u0000/g, '').slice(0, 20000);
+  const pm = (r.print && r.print.main) || {}, ps = (r.print && r.print.sched) || {};
+  o.print.main = Object.assign({ font: uiFont(pm.font), scale: uiNum(pm.scale, 80, 130, 100) }, uiColors(pm, UI_PRINT_MAIN_COLORS));
+  o.print.sched = Object.assign({ font: uiFont(ps.font) }, uiColors(ps, UI_SCHED_COLORS));
+  const pc = (r.print && r.print.cover) || {};
+  o.print.cover = Object.assign({ font: uiFont(pc.font), scale: uiNum(pc.scale, 70, 140, 100) }, uiColors(pc, UI_COVER_COLORS));
+  const c = r.card || {};
+  o.card = Object.assign({ font: uiFont(c.font), scale: uiNum(c.scale, 80, 130, 100), texts: {} }, uiColors(c, UI_CARD_COLORS));
+  const ct = c.texts || {};
+  UI_CARD_TEXT_KEYS.forEach(k => { const t = uiText(ct[k], 40); if (t) o.card.texts[k] = t; });
+  return o;
+}
+async function getUiConfig() {
+  const r = await q("SELECT value FROM settings WHERE key='ui_config'");
+  if (!r[0]) return uiDefaultConfig();
+  try { return cleanUiConfig(JSON.parse(r[0].value)); } catch (e) { return uiDefaultConfig(); }
+}
+const UI_PATH_LABEL = { preset: 'ڕووکار', fx: 'کاریگەری', ui: 'شاشە', colors: 'ڕەنگ', light: 'ڕووناک', dark: 'تاریک', font: 'فۆنت', zoom: 'قەبارەی گشتی', radius: 'گۆشە',
+  density: 'چڕی', shadow: 'سێبەر', motion: 'جووڵە', print: 'چاپ', main: 'خشتەی هاتن و ڕۆشتن', sched: 'خشتەی دەوام', card: 'کارتی ID', scale: 'قەبارەی نووسین', texts: 'تێکستی کارت',
+  glass: 'شووشە', glow: 'درەوشانەوە', aurora: 'ئۆرۆرا', grid: 'تۆڕ', cover: 'بەرگ', brand: 'ناسنامە', tabTitle: 'ناوی تابی براوزەر',
+  customCss: 'CSSی تایبەت', frame: 'چوارچێوەی دەرەوە', accent: 'ڕەنگی زێڕین/جوانکاری', uni: 'ناوی زانکۆ', inst: 'ناوی پەیمانگا', title: 'ناونیشان', sub: 'ژێرناونیشان',
+  headBg: 'پشتی سەرەوەی خشتە', headColor: 'ڕەنگی سەرەوەی خشتە', line: 'هێڵەکان', outer: 'چوارچێوەی دەرەوە', zebra: 'ڕیزی یەک‌لەدوای‌یەک', titleColor: 'ڕەنگی ناونیشان',
+  navy: 'ڕەنگی سەرەکی (تۆخ)', gold: 'ڕەنگی زێڕین', teal: 'ڕەنگی سەوز', blue: 'ڕەنگی شین', danger: 'ڕەنگی مەترسی', bg: 'پشتەوە', surface: 'کارت', text: 'نووسین', muted: 'نووسینی کز', border: 'هێڵ',
+  head: 'سەرەوەی کارت', head2: 'سەرەوەی دووەم', strip: 'هێڵی خوارەوە', stripText: 'نووسینی هێڵی خوارەوە', label: 'ناونیشانی خانەکان' };
+function uiDiffLines(a, b) {
+  const flat = (o, p) => Object.entries(o || {}).flatMap(([k, v]) => (k !== 'texts' || p) && v && typeof v === 'object' && !Array.isArray(v) ? flat(v, p + k + '.') : (k === 'texts' && !p ? [] : [[p + k, v]]));
+  const fa = Object.fromEntries(flat(a, '')), fb = Object.fromEntries(flat(b, ''));
+  const keys = [...new Set([...Object.keys(fa), ...Object.keys(fb)])].sort();
+  const lab = k => k.split('.').map(x => UI_PATH_LABEL[x] || x).join(' › ');
+  const show = v => (v === '' || v == null) ? 'بنەڕەت' : (String(v).length > 80 ? String(v).slice(0, 80) + '… (' + String(v).length + ' پیت)' : String(v));
+  const L = [];
+  keys.forEach(k => { if (String(fa[k] ?? '') !== String(fb[k] ?? '')) L.push(lab(k) + ': ' + show(fa[k]) + ' ← ' + show(fb[k])); });
+  const out = L.slice(0, 25);
+  if (L.length > 25) out.push('... و ' + (L.length - 25) + ' گۆڕانکاریی تر');
+  const ma = new Map((a.texts || []).map(x => [x.f, x.t])), mb = new Map((b.texts || []).map(x => [x.f, x.t]));
+  const tl = [];
+  mb.forEach((t, f) => { if (!ma.has(f)) tl.push('تێکستی نوێ: «' + f + '» ← «' + t + '»'); else if (ma.get(f) !== t) tl.push('تێکست گۆڕدرا: «' + f + '» ← «' + t + '»'); });
+  ma.forEach((t, f) => { if (!mb.has(f)) tl.push('گەڕایەوە بۆ بنەڕەت: «' + f + '»'); });
+  tl.slice(0, 15).forEach(x => out.push(x));
+  if (tl.length > 15) out.push('... و ' + (tl.length - 15) + ' گۆڕانکاریی تێکستی تر');
+  return out;
+}
+// بۆ هەموو کەس (حتا پێش چوونەژوورەوە) — پەڕەی لۆگینیش ڕووکارەکە وەردەگرێت. تەنها ڕەنگ/فۆنت/تێکستی ڕووکارە، هیچ داتایەکی تایبەت نییە.
+app.get('/api/ui-config', h(async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json({ config: await getUiConfig(), serverVersion: SERVER_VERSION });
+}));
+app.put('/api/ui-config', h(async (req, res) => {
+  const u = await requireSuper(req, res); if (!u) return;
+  const body = req.body && typeof req.body === 'object' ? (req.body.config || req.body) : null;
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return res.status(400).json({ error: 'ڕێکخستنەکان نادروستن.' });
+  const before = await getUiConfig();
+  const cfg = cleanUiConfig(body);
+  const json = JSON.stringify(cfg);
+  if (json.length > 150000) return res.status(413).json({ error: 'ڕێکخستنەکان زۆر گەورەن.' });
+  await setSetting('ui_config', json);
+  const lines = uiDiffLines(before, cfg);
+  const isReset = JSON.stringify(cfg) === JSON.stringify(uiDefaultConfig());
+  if (lines.length) await logAction(u.username, isReset ? 'گەڕاندنەوەی ڕێکخستنەکانی ڕووکار بۆ بنەڕەت' : 'گۆڕینی ڕێکخستنەکانی ڕووکار', lines.join('\n'), 'edit');
+  res.json({ config: cfg, serverVersion: SERVER_VERSION });
+}));
+
+// لۆگۆی سەرەکی ماڵپەڕ (پەڕەی لۆگین، ناوبڕ، سەری خشتە، بەرگ، کارتی ID، ئایکۆنی تاب) — تەنها بەڕێوەبەری سەرەکی
+const SITE_LOGO_RE = /^data:image\/(png|jpeg|webp|svg\+xml);base64,[A-Za-z0-9+/=]+$/;
+app.put('/api/ui-logo', h(async (req, res) => {
+  const u = await requireSuper(req, res); if (!u) return;
+  const logo = req.body && typeof req.body.logo === 'string' ? req.body.logo : null;
+  if (logo === null) return res.status(400).json({ error: 'لۆگۆ نادروستە.' });
+  if (logo === '') { await q("DELETE FROM settings WHERE key='site_logo'"); siteLogoCache = undefined; await logAction(u.username, 'گەڕاندنەوەی لۆگۆی ماڵپەڕ بۆ لۆگۆی بنەڕەت', '', 'edit'); return res.json({ ok: true, custom: false }); }
+  if (logo.length > 900000 || !SITE_LOGO_RE.test(logo)) return res.status(400).json({ error: 'وێنەی لۆگۆ نادروستە یان زۆر گەورەیە (PNG/JPG/WEBP/SVG، کەمتر لە ٦٠٠KB).' });
+  await setSetting('site_logo', logo); siteLogoCache = undefined;
+  await logAction(u.username, 'گۆڕینی لۆگۆی ماڵپەڕ', 'قەبارە: ' + Math.round(logo.length * 0.75 / 1024) + ' KB', 'edit');
+  res.json({ ok: true, custom: true });
+}));
+app.get('/api/ui-logo', h(async (req, res) => { res.set('Cache-Control', 'no-store'); res.json({ custom: !!(await loadSiteLogo()) }); }));
+
 const DIGITS_LABEL = { en: 'ئینگلیزی (123)', ar: 'کوردی (١٢٣)' };
 app.put('/api/settings', h(async (req, res) => {
   const u = await requireAuth(req, res); if (!u) return;
@@ -1022,7 +1172,9 @@ app.get('/api/backup', h(async (req, res) => {
     attendance: await q('SELECT id,employee_id,empid,name,day,time,type,shift,by_admin,created_at FROM attendance ORDER BY id'),
     leaves: await q('SELECT id,employee_id,empid,name,type,from_day,to_day,from_time,to_time,note,by_admin,created_at FROM leaves ORDER BY id'),
     sheetRows: await q('SELECT id,category,weekday,employee_id,name,snap,morning,evening,note FROM sheet_rows ORDER BY id'),
-    sheetConfig: await getSheetConfig()
+    sheetConfig: await getSheetConfig(),
+    uiConfig: await getUiConfig(),
+    siteLogo: await (async () => { const r = await q("SELECT value FROM settings WHERE key='site_logo'"); return r[0] ? r[0].value : ''; })()
   };
   await setSetting('lastBackup', iraqNow().day);
   await logAction(u.username, 'دروستکردنی باکئەپ', 'فەرمانبەر: ' + payload.employees.length + ' · ئادمین: ' + payload.admins.length + ' · تۆماری ئامادەبوون: ' + payload.attendance.length + ' · مۆڵەت: ' + payload.leaves.length + ' · ڕیزی خشتەی دەوام: ' + payload.sheetRows.length, 'system');
@@ -1099,6 +1251,12 @@ app.post('/api/restore', h(async (req, res) => {
     if (data.sheetConfig && typeof data.sheetConfig === 'object')
       await client.query('INSERT INTO settings (key,value) VALUES ($1,$2) ON CONFLICT (key) DO UPDATE SET value=EXCLUDED.value',
         ['sheet_config', JSON.stringify(cleanSheetConfig(data.sheetConfig, sheetDefaultConfig()))]);
+    if (data.uiConfig && typeof data.uiConfig === 'object')
+      await client.query('INSERT INTO settings (key,value) VALUES ($1,$2) ON CONFLICT (key) DO UPDATE SET value=EXCLUDED.value', ['ui_config', JSON.stringify(cleanUiConfig(data.uiConfig))]);
+    if (typeof data.siteLogo === 'string' && data.siteLogo.length <= 900000 && SITE_LOGO_RE.test(data.siteLogo)) {
+      await client.query('INSERT INTO settings (key,value) VALUES ($1,$2) ON CONFLICT (key) DO UPDATE SET value=EXCLUDED.value', ['site_logo', data.siteLogo]);
+      siteLogoCache = undefined;
+    }
     // فەرمانبەران گۆڕدران بەڵام فایلەکە attendance/leaves ی تێدا نییە (وەشانی ٣): بە empid دووبارە دەیانبەستینەوە
     if (Array.isArray(data.employees)) {
       if (!Array.isArray(data.attendance)) await client.query("UPDATE attendance a SET employee_id=e.id FROM employees e WHERE a.empid<>'' AND a.empid=e.empid");

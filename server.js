@@ -17,7 +17,7 @@ const pool = new Pool({
   // Neon پێویستی بە SSL هەیە. بۆ داتابەیسی ناوخۆیی (تاقیکردنەوە) دەتوانیت DATABASE_SSL=false دابنێیت.
   ssl: process.env.DATABASE_SSL === 'false' ? false : { rejectUnauthorized: false }
 });
-const SERVER_VERSION = '3.6.0';   // کڵاینت بەمە دەزانێت server.js نوێیە (ئەگەر نەبێت ئاگادارکردنەوە نیشان دەدات)
+const SERVER_VERSION = '3.7.0';   // کڵاینت بەمە دەزانێت server.js نوێیە (ئەگەر نەبێت ئاگادارکردنەوە نیشان دەدات)
 const app = express();
 app.set('trust proxy', 1);   // Render لە پشت proxy یەوەیە — بۆ زانینی IPی ڕاستەقینە (سنووری هەوڵی لۆگین)
 
@@ -443,6 +443,20 @@ const uiNum = (v, min, max, def) => { const n = Number(v); return Number.isFinit
 const uiEnum = (v, list) => list.includes(v) ? v : '';
 const uiText = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 const uiColors = (src, keys) => { const o = {}; keys.forEach(k => { const c = uiColor(src && src[k]); if (c) o[k] = c; }); return o; };
+// v3.7: قەبارە و ثیمی خشتە — هەمان سنوورەکانی پێشکەوتووی کڵاینت (UIX.norm). تەنها ئەگەر لە بنەڕەت جیاواز بن دەخرێنە ناو ڕێکخستنەکان.
+const UI_MAIN_NUMS = { nameScale: [60, 200, 100, 1], headScale: [70, 140, 100, 1], numW: [6, 20, 0, 0.5], nameW: [40, 120, 0, 0.5], rowH: [8, 30, 0, 0.5], rows: [6, 16, 0, 1], lineW: [1, 4, 0, 1], outerW: [1, 6, 0, 1] };
+const UI_SCHED_NUMS = { nameScale: [60, 160, 100, 1], numW: [4, 16, 0, 1], nameW: [20, 50, 0, 1], chkW: [8, 20, 0, 1] };
+const UI_MAIN_THEMES = ['epu', 'minimal', 'zebra', 'bold', 'ocean', 'emerald', 'royal', 'gold', 'slate', 'crimson', 'sunset', 'ink', 'double', 'pastel'];
+const UI_SCHED_THEMES = ['ocean', 'emerald', 'royal', 'crimson', 'slate', 'sunset', 'ink'];
+function uiNums(src, spec, out) {
+  Object.keys(spec).forEach(k => {
+    const sp = spec[k]; let v = Number(src && src[k]);
+    if (!Number.isFinite(v) || v <= 0) return;
+    v = Math.min(sp[1], Math.max(sp[0], Math.round(v / sp[3]) * sp[3])); v = Math.round(v * 100) / 100;
+    if (v !== sp[2]) out[k] = v;
+  });
+  return out;
+}
 function uiDefaultConfig() {
   return { v: 1, preset: 'default', fx: { glass: true, glow: true, aurora: true, grid: true },
     ui: { font: '', zoom: 100, radius: '', density: '', shadow: '', motion: '', colors: { light: {}, dark: {} } },
@@ -479,7 +493,9 @@ function cleanUiConfig(raw) {
   o.customCss = String(r.customCss == null ? '' : r.customCss).replace(/<\/?style[^>]*>/gi, '').replace(/\u0000/g, '').slice(0, 20000);
   const pm = (r.print && r.print.main) || {}, ps = (r.print && r.print.sched) || {};
   o.print.main = Object.assign({ font: uiFont(pm.font), scale: uiNum(pm.scale, 80, 130, 100) }, uiColors(pm, UI_PRINT_MAIN_COLORS));
+  uiNums(pm, UI_MAIN_NUMS, o.print.main); if (UI_MAIN_THEMES.includes(pm.theme)) o.print.main.theme = pm.theme;
   o.print.sched = Object.assign({ font: uiFont(ps.font) }, uiColors(ps, UI_SCHED_COLORS));
+  uiNums(ps, UI_SCHED_NUMS, o.print.sched); if (UI_SCHED_THEMES.includes(ps.theme)) o.print.sched.theme = ps.theme;
   const pc = (r.print && r.print.cover) || {};
   o.print.cover = Object.assign({ font: uiFont(pc.font), scale: uiNum(pc.scale, 70, 140, 100) }, uiColors(pc, UI_COVER_COLORS));
   const c = r.card || {};
@@ -495,6 +511,7 @@ async function getUiConfig() {
 }
 const UI_PATH_LABEL = { preset: 'ڕووکار', fx: 'کاریگەری', ui: 'شاشە', colors: 'ڕەنگ', light: 'ڕووناک', dark: 'تاریک', font: 'فۆنت', zoom: 'قەبارەی گشتی', radius: 'گۆشە',
   density: 'چڕی', shadow: 'سێبەر', motion: 'جووڵە', print: 'چاپ', main: 'خشتەی هاتن و ڕۆشتن', sched: 'خشتەی دەوام', card: 'کارتی ID', scale: 'قەبارەی نووسین', texts: 'تێکستی کارت',
+  theme: 'ثیم', nameScale: 'قەبارەی نووسینی ناو', headScale: 'قەبارەی سەرستوونەکان', numW: 'پانی ستوونی ژمارە', nameW: 'پانی ستوونی ناو', rowH: 'بەرزی ڕیز', rows: 'ژمارەی ناو لە لاپەڕەیەک', lineW: 'ئەستووریی هێڵی ناو خشتە', outerW: 'ئەستووریی چوارچێوەی دەرەوە', chkW: 'پانی ستوونی بەیانی/ئێوارە',
   glass: 'شووشە', glow: 'درەوشانەوە', aurora: 'ئۆرۆرا', grid: 'تۆڕ', cover: 'بەرگ', brand: 'ناسنامە', tabTitle: 'ناوی تابی براوزەر',
   customCss: 'CSSی تایبەت', frame: 'چوارچێوەی دەرەوە', accent: 'ڕەنگی زێڕین/جوانکاری', uni: 'ناوی زانکۆ', inst: 'ناوی پەیمانگا', title: 'ناونیشان', sub: 'ژێرناونیشان',
   headBg: 'پشتی سەرەوەی خشتە', headColor: 'ڕەنگی سەرەوەی خشتە', line: 'هێڵەکان', outer: 'چوارچێوەی دەرەوە', zebra: 'ڕیزی یەک‌لەدوای‌یەک', titleColor: 'ڕەنگی ناونیشان',

@@ -384,6 +384,7 @@ table.att tbody tr:nth-child(even) td{background:var(--att-row-alt,transparent)}
 .title-text{cursor:pointer;font-size:17px;font-weight:bold;display:block;padding:6px;border-radius:6px;transition:.15s;font-family:var(--font-doc)}
 .title-text:hover{background:#f1f5f9;outline:1px dashed #c3cede}
 .name-text{cursor:pointer;font-weight:bold;font-size:18px;color:#0f1b2d;display:inline-block;white-space:nowrap}
+.name-text.nm-wrap{white-space:normal !important;line-height:1.1 !important;max-width:100%}
 table.att td.namecell{white-space:nowrap}
 #app.names-right table.att td.namecell{text-align:right}
 .tpl-picker{display:flex;align-items:center;gap:8px}
@@ -696,6 +697,32 @@ table.att td.namecell{white-space:nowrap}
   *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
 }
 </style>
+<!-- ATT-THEMES-START -->
+<style id="att-themes">
+/* ===== ثیمەکانی خشتەی هاتن و ڕۆشتن (دروستکراو لە themes.json) ===== */
+.uxs-pg{--att-outer:#0f1b2d;--att-border:#33465f;--att-line:1px;--att-head-bg:#f2f5fa;--att-head-color:#0f1b2d;--att-row-alt:transparent;--att-pad:6px}
+.uxs-pg.tpl-classic{--att-outer:#0f1b2d;--att-border:#33465f;--att-line:1px;--att-head-bg:#f2f5fa;--att-head-color:#0f1b2d;--att-row-alt:transparent;--att-pad:6px}
+.uxs-pg.tpl-epu{--att-outer:#0b1f3a;--att-border:#22406b;--att-line:1px;--att-head-bg:#0b1f3a;--att-head-color:#ffffff;--att-row-alt:#f4f7fb;--att-pad:6px}
+.uxs-pg.tpl-minimal{--att-outer:#cbd5e1;--att-border:#e5e9f0;--att-line:1px;--att-head-bg:#ffffff;--att-head-color:#0f1b2d;--att-row-alt:#ffffff;--att-pad:9px}
+.uxs-pg.tpl-minimal>table.att{border:1px solid var(--att-outer)}
+.uxs-pg.tpl-zebra{--att-outer:#0f1b2d;--att-border:#33465f;--att-line:1px;--att-head-bg:#f2f5fa;--att-head-color:#0f1b2d;--att-row-alt:#eef2f8;--att-pad:6px}
+.uxs-pg.tpl-bold{--att-outer:#0f1b2d;--att-border:#0f1b2d;--att-line:2px;--att-head-bg:#0f1b2d;--att-head-color:#ffffff;--att-row-alt:#ffffff;--att-pad:6px}
+.uxs-pg.tpl-bold>table.att{border:3px solid var(--att-outer)}
+#app.tpl-ocean,.uxs-pg.tpl-ocean{--att-outer:#0b3a5c;--att-border:#7fa8c7;--att-line:1px;--att-head-bg:#0b4f7c;--att-head-color:#ffffff;--att-row-alt:#eaf3fa;--att-pad:6px}
+#app.tpl-emerald,.uxs-pg.tpl-emerald{--att-outer:#0b4f3c;--att-border:#86bba8;--att-line:1px;--att-head-bg:#0f6b50;--att-head-color:#ffffff;--att-row-alt:#eef8f3;--att-pad:6px}
+#app.tpl-royal,.uxs-pg.tpl-royal{--att-outer:#3b1f6b;--att-border:#aa9dd2;--att-line:1px;--att-head-bg:#4c2a85;--att-head-color:#ffffff;--att-row-alt:#f3effa;--att-pad:6px}
+#app.tpl-gold,.uxs-pg.tpl-gold{--att-outer:#8a6a1a;--att-border:#d9c28a;--att-line:1px;--att-head-bg:#c99a2e;--att-head-color:#1b1205;--att-row-alt:#fbf5e4;--att-pad:6px}
+#app.tpl-slate,.uxs-pg.tpl-slate{--att-outer:#334155;--att-border:#94a3b8;--att-line:1px;--att-head-bg:#475569;--att-head-color:#ffffff;--att-row-alt:#f1f5f9;--att-pad:6px}
+#app.tpl-crimson,.uxs-pg.tpl-crimson{--att-outer:#7f1d1d;--att-border:#d8a5a5;--att-line:1px;--att-head-bg:#9b1c1c;--att-head-color:#ffffff;--att-row-alt:#fbf0f0;--att-pad:6px}
+#app.tpl-sunset,.uxs-pg.tpl-sunset{--att-outer:#9a3412;--att-border:#e0b79a;--att-line:1px;--att-head-bg:#c2410c;--att-head-color:#ffffff;--att-row-alt:#fff6ed;--att-pad:6px}
+#app.tpl-ink,.uxs-pg.tpl-ink{--att-outer:#000000;--att-border:#000000;--att-line:1px;--att-head-bg:#e6e6e6;--att-head-color:#000000;--att-row-alt:#f5f5f5;--att-pad:6px}
+#app.tpl-double,.uxs-pg.tpl-double{--att-outer:#0b1f3a;--att-border:#5a6f8f;--att-line:1px;--att-head-bg:#f2f5fa;--att-head-color:#0b1f3a;--att-row-alt:#ffffff;--att-pad:6px}
+#app.tpl-double table.att,.uxs-pg.tpl-double>table.att{border:5px double #0b1f3a}
+#app.tpl-pastel,.uxs-pg.tpl-pastel{--att-outer:#94a3b8;--att-border:#d7dfeb;--att-line:1px;--att-head-bg:#e8f0fb;--att-head-color:#1e3a5f;--att-row-alt:#f7faff;--att-pad:8px}
+#app.tpl-pastel table.att,.uxs-pg.tpl-pastel>table.att{border:1px solid var(--att-outer)}
+#app.tpl-double .multi-table-container table.att{border-width:3px}
+</style>
+<!-- ATT-THEMES-END -->
 <!-- SHEET-CSS-START -->
 <style>
 /* ===================== خشتەی دەوامی کارمەندان (v3.2) — ڕووکار ===================== */
@@ -905,12 +932,12 @@ table.att td.namecell{white-space:nowrap}
 .sp-tb tbody tr:nth-child(even) td{background:var(--zebra)}
 .sp-tb td.n{font-weight:800;color:var(--navy-2)}
 .sp-tb td.nm{text-align:right;padding-right:4mm;white-space:nowrap;text-overflow:ellipsis}
-.sp-tb td.nt{font-size:min(3.8mm,calc(var(--rh)*.44));font-weight:600;color:#6b4e0e;text-align:right;padding-right:3mm;white-space:nowrap;text-overflow:ellipsis}
+.sp-tb td.nt{font-size:min(3.8mm,calc(var(--rh)*.44));font-weight:600;color:var(--ntc,#6b4e0e);text-align:right;padding-right:3mm;white-space:nowrap;text-overflow:ellipsis}
 .sp-tb col.c1{width:8%} .sp-tb col.c2{width:34%} .sp-tb col.c3{width:13%} .sp-tb col.c4{width:13%} .sp-tb col.c5{width:32%}
-.sp-cb{position:relative;display:inline-block;width:calc(var(--rh)*.76);height:calc(var(--rh)*.76);max-width:6.6mm;max-height:6.6mm;vertical-align:middle;border:.5mm solid #2a4b7e;border-radius:1.8mm;
+.sp-cb{position:relative;display:inline-block;width:calc(var(--rh)*.76);height:calc(var(--rh)*.76);max-width:6.6mm;max-height:6.6mm;vertical-align:middle;border:.5mm solid var(--cb-bd,#2a4b7e);border-radius:1.8mm;
   background:linear-gradient(180deg,#fff 0%,#eef3fa 100%);box-shadow:inset 0 .35mm .7mm rgba(11,31,58,.12),0 .25mm 0 rgba(201,154,46,.45)}
-.sp-cb.m{background:linear-gradient(180deg,#2a63c0,#1f56b5);border-color:#17408a;box-shadow:0 .25mm 0 rgba(201,154,46,.5)}
-.sp-cb.e{background:linear-gradient(180deg,#dcae3f,#c99a2e);border-color:#a97f1e;box-shadow:0 .25mm 0 rgba(11,31,58,.25)}
+.sp-cb.m{background:linear-gradient(180deg,var(--cbm-1,#2a63c0),var(--cbm-2,#1f56b5));border-color:var(--cbm-3,#17408a);box-shadow:0 .25mm 0 rgba(201,154,46,.5)}
+.sp-cb.e{background:linear-gradient(180deg,var(--cbe-1,#dcae3f),var(--cbe-2,#c99a2e));border-color:var(--cbe-3,#a97f1e);box-shadow:0 .25mm 0 rgba(11,31,58,.25)}
 .sp-cb svg{position:absolute;inset:0;width:100%;height:100%}
 .sp-sp{flex:1 1 0;min-height:2mm}
 .sp-foot{display:flex;direction:rtl;height:19.5mm;margin:0 0 13mm;border:.5mm solid var(--gold);border-radius:4.5mm;overflow:hidden;background:#fff;flex:none}
@@ -924,6 +951,8 @@ table.att td.namecell{white-space:nowrap}
 .sp-cont{height:19.5mm;margin:0 0 13mm;display:flex;align-items:center;gap:4mm;flex:none;color:#6b7c93;font-size:4.2mm;font-weight:700}
 .sp-cont i{flex:1;height:.4mm;background:var(--gold);opacity:.7}
 .sp-swoosh{position:absolute;left:0;bottom:0;width:100%;height:10mm}
+.sp-swoosh path:first-child{fill:var(--navy)}
+.sp-swoosh path:last-child{stroke:var(--gold)}
 .sp-pn{position:absolute;bottom:1.5mm;left:0;right:0;text-align:center;color:#eaf0fa;font-size:3.5mm;font-weight:700;letter-spacing:.2mm}
 </style>
 <!-- SHEET-CSS-END -->
@@ -939,10 +968,16 @@ table.att td.namecell{white-space:nowrap}
 'use strict';
 var LS_KEY='epu_ui_cfg_v1';
 var FONT_UI="'Vazirmatn','Segoe UI',Tahoma,Arial,sans-serif";
-var PRESET_2099="@media screen{html[data-uix=\"2099\"]{--uix-glow:0 0 26px rgba(34,211,238,.30);--uix-solid:#0b1428;--bg:#050912;--surface:rgba(14,24,46,.74);--surface-2:rgba(24,40,72,.60);--surface-3:rgba(36,58,100,.62);--border:rgba(120,170,255,.16);--border-strong:rgba(120,190,255,.34);--text:#e9f3ff;--text-muted:#8fa7cc;--gold:#22d3ee;--gold-dark:#67e8f9;--gold-soft:rgba(34,211,238,.13);--teal:#2dd4a7;--teal-dark:#5eead4;--blue:#7c5cff;--blue-dark:#9b82ff;--danger:#ff4d73;--danger-dark:#ff8aa2;--navy:#0a1630;--navy-2:#10224a;--navy-line:#27406a;--table-head:rgba(34,58,104,.72);--table-hover:rgba(34,211,238,.08);--ring:0 0 0 3px rgba(34,211,238,.36);--card-shadow:0 0 0 1px rgba(120,190,255,.05),0 18px 50px rgba(0,0,0,.5),0 0 44px rgba(34,211,238,.05);--shadow-sm:0 1px 2px rgba(0,0,0,.4);--shadow-md:0 14px 40px rgba(0,0,0,.5);--shadow-lg:0 30px 80px rgba(0,0,0,.65);--radius-sm:12px;--radius-md:18px;--radius-lg:26px;color-scheme:dark;}html[data-uix=\"2099\"]:not([data-theme=\"dark\"]){--uix-glow:0 0 22px rgba(8,145,178,.22);--uix-solid:#f6faff;--bg:#e7efff;--surface:rgba(255,255,255,.78);--surface-2:rgba(238,245,255,.82);--surface-3:rgba(222,234,255,.9);--border:rgba(60,100,200,.15);--border-strong:rgba(60,110,210,.32);--text:#0a1530;--text-muted:#4b5f86;--gold:#0891b2;--gold-dark:#0e7490;--gold-soft:rgba(8,145,178,.11);--teal:#059669;--teal-dark:#047857;--blue:#6d4aff;--blue-dark:#5a38e6;--danger:#e11d48;--danger-dark:#be123c;--table-head:rgba(214,229,255,.85);--table-hover:rgba(8,145,178,.07);--ring:0 0 0 3px rgba(8,145,178,.3);--card-shadow:0 0 0 1px rgba(60,100,200,.06),0 14px 40px rgba(40,70,140,.12);--shadow-sm:0 1px 2px rgba(40,70,140,.12);--shadow-md:0 12px 34px rgba(40,70,140,.16);--shadow-lg:0 26px 70px rgba(40,70,140,.26);color-scheme:light;}html[data-uix=\"2099\"]{background:var(--bg)}html[data-uix=\"2099\"] body{background:transparent}html[data-uix=\"2099\"] ::selection{background:rgba(34,211,238,.35)}html[data-uix=\"2099\"] *{scrollbar-color:rgba(34,211,238,.38) transparent}html[data-uix=\"2099\"] body::before{content:\"\";position:fixed;inset:-20vmax;z-index:-2;pointer-events:none;background:radial-gradient(42vmax 32vmax at 14% 8%,rgba(124,92,255,.38),transparent 62%),radial-gradient(40vmax 30vmax at 88% 18%,rgba(34,211,238,.30),transparent 62%),radial-gradient(46vmax 34vmax at 50% 108%,rgba(236,72,153,.20),transparent 62%);animation:uix-aurora 30s ease-in-out infinite alternate}html[data-uix=\"2099\"]:not([data-theme=\"dark\"]) body::before{opacity:.5}html[data-uix=\"2099\"] body::after{content:\"\";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(120,190,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,190,255,.06) 1px,transparent 1px);background-size:52px 52px;-webkit-mask-image:radial-gradient(ellipse at 50% 28%,#000 22%,transparent 78%);mask-image:radial-gradient(ellipse at 50% 28%,#000 22%,transparent 78%)}html[data-uix=\"2099\"]:not([data-theme=\"dark\"]) body::after{background-image:linear-gradient(rgba(60,100,200,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(60,100,200,.07) 1px,transparent 1px)}@keyframes uix-aurora{from{transform:translate3d(-2%,-1%,0) rotate(0deg) scale(1)}to{transform:translate3d(3%,2%,0) rotate(6deg) scale(1.08)}}html.uix-noaurora body::before{display:none !important}html.uix-nogrid body::after{display:none !important}html.uix-noglow{--uix-glow:0 0 0 0 transparent !important}html[data-uix=\"2099\"] .header-panel{background:linear-gradient(180deg,rgba(6,12,28,.90),rgba(9,18,40,.84));backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:inset 1px 0 0 rgba(34,211,238,.28),-24px 0 64px rgba(0,0,0,.38)}html[data-uix=\"2099\"] .sb-brand{border-bottom-color:rgba(120,190,255,.14)}html[data-uix=\"2099\"] .sb-brand .hdr-logo{border-radius:15px;box-shadow:0 0 0 1px rgba(34,211,238,.55),var(--uix-glow),0 6px 18px rgba(0,0,0,.4)}html[data-uix=\"2099\"] .sb-brand .ht-sub{color:#67e8f9}html[data-uix=\"2099\"] .nav-label{color:rgba(103,232,249,.62);letter-spacing:1.6px}html[data-uix=\"2099\"] .tab{border-radius:14px;color:#a9bee0}html[data-uix=\"2099\"] .tab:hover{background:rgba(34,211,238,.09);color:#fff}html[data-uix=\"2099\"] .tab.active{background:linear-gradient(135deg,rgba(34,211,238,.24),rgba(124,92,255,.30));color:#fff;box-shadow:inset 0 0 0 1px rgba(34,211,238,.55),var(--uix-glow)}html[data-uix=\"2099\"] .tab.active .ic{filter:drop-shadow(0 0 6px #22d3ee)}html[data-uix=\"2099\"] .tab .count{background:rgba(34,211,238,.14)}html[data-uix=\"2099\"] .sb-foot{background:rgba(34,211,238,.06);border-color:rgba(120,190,255,.16);border-radius:16px}html[data-uix=\"2099\"] .av{background:linear-gradient(135deg,#22d3ee,#7c5cff);color:#04101c}html[data-uix=\"2099\"] body.sb-open .header-panel{box-shadow:inset 1px 0 0 rgba(34,211,238,.28),-18px 0 60px rgba(0,0,0,.6)}html[data-uix=\"2099\"] .topbar{background:rgba(5,9,18,.50);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border-bottom-color:rgba(120,190,255,.16)}html[data-uix=\"2099\"]:not([data-theme=\"dark\"]) .topbar{background:rgba(255,255,255,.55)}html[data-uix=\"2099\"] .topbar h1{text-shadow:0 0 22px rgba(34,211,238,.35);letter-spacing:.2px}html[data-uix=\"2099\"] .tb-user{background:var(--surface);backdrop-filter:blur(12px);border-color:var(--border-strong)}html[data-uix=\"2099\"] .ibtn{background:var(--surface);backdrop-filter:blur(12px);border-radius:14px;border-color:var(--border-strong)}html[data-uix=\"2099\"] .ibtn:hover{background:var(--surface-3);border-color:var(--gold);box-shadow:var(--uix-glow)}html[data-uix=\"2099\"] .bottom-nav{background:rgba(6,12,28,.82);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border-top-color:rgba(34,211,238,.25);box-shadow:0 -10px 40px rgba(0,0,0,.5)}html[data-uix=\"2099\"]:not([data-theme=\"dark\"]) .bottom-nav{background:rgba(255,255,255,.8)}html[data-uix=\"2099\"] .bn-item.active{background:rgba(34,211,238,.15);color:#67e8f9}html[data-uix=\"2099\"]:not([data-theme=\"dark\"]) .bn-item.active{color:#0e7490}html[data-uix=\"2099\"] .bn-item.active::before{background:#22d3ee;box-shadow:0 0 12px #22d3ee}html[data-uix=\"2099\"] .card,html[data-uix=\"2099\"] .action-bar,html[data-uix=\"2099\"] .sheet-toolbar{background:var(--surface);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border:1px solid var(--border);border-top-color:rgba(120,200,255,.30);border-radius:22px;box-shadow:var(--card-shadow)}html[data-uix=\"2099\"] .card h3{text-shadow:0 0 18px rgba(34,211,238,.22)}html[data-uix=\"2099\"] .admin-toolbar,html[data-uix=\"2099\"] .ab-group,html[data-uix=\"2099\"] .setting-tile{background:var(--surface-2);border-color:var(--border);border-radius:16px}html[data-uix=\"2099\"] .setting-tile:hover{border-color:var(--gold);box-shadow:var(--uix-glow)}html[data-uix=\"2099\"] .empty-state{background:var(--surface);backdrop-filter:blur(12px);border-color:var(--border-strong);border-radius:22px}html[data-uix=\"2099\"] .perm-check{background:var(--surface-2);border-color:var(--border-strong)}html[data-uix=\"2099\"] .perm-check:hover{border-color:var(--gold)}html[data-uix=\"2099\"] .tag-super{background:var(--gold-soft);color:var(--gold-dark);border-color:rgba(34,211,238,.45)}html[data-uix=\"2099\"] .admin-table thead th,html[data-uix=\"2099\"] .staff-table thead th{background:var(--table-head);color:#9fd8ee;letter-spacing:.3px}html[data-uix=\"2099\"]:not([data-theme=\"dark\"]) .admin-table thead th,html[data-uix=\"2099\"]:not([data-theme=\"dark\"]) .staff-table thead th{color:#2b4d7a}html[data-uix=\"2099\"] .btn{border-radius:14px;border:1px solid rgba(255,255,255,.14);color:#fff;background:linear-gradient(135deg,#6d4aff,#2563eb 55%,#06b6d4);box-shadow:0 8px 22px rgba(79,70,229,.34),inset 0 1px 0 rgba(255,255,255,.26)}html[data-uix=\"2099\"] .btn:hover{filter:brightness(1.1);box-shadow:0 10px 30px rgba(34,211,238,.38),var(--uix-glow),inset 0 1px 0 rgba(255,255,255,.3)}html[data-uix=\"2099\"] .btn.gold{background:linear-gradient(135deg,#22d3ee,#06b6d4 60%,#0ea5e9);color:#02131c}html[data-uix=\"2099\"] .btn.teal{background:linear-gradient(135deg,#10b981,#06b6d4)}html[data-uix=\"2099\"] .btn.danger{background:linear-gradient(135deg,#ff4d73,#e11d48);box-shadow:0 8px 22px rgba(225,29,72,.35),inset 0 1px 0 rgba(255,255,255,.22)}html[data-uix=\"2099\"] .btn.ghost{background:var(--surface-2);border:1px solid var(--border-strong);color:var(--text);box-shadow:none}html[data-uix=\"2099\"] .btn.ghost:hover{border-color:var(--gold);box-shadow:var(--uix-glow);filter:none}html[data-uix=\"2099\"] .action-bar input,html[data-uix=\"2099\"] .action-bar select,html[data-uix=\"2099\"] .admin-toolbar input[type=\"text\"],html[data-uix=\"2099\"] .admin-toolbar input[type=\"search\"],html[data-uix=\"2099\"] .admin-toolbar input[type=\"date\"],html[data-uix=\"2099\"] .admin-toolbar input[type=\"time\"],html[data-uix=\"2099\"] .admin-toolbar select,html[data-uix=\"2099\"] .card input[type=\"search\"],html[data-uix=\"2099\"] .card input[type=\"date\"],html[data-uix=\"2099\"] .card input[type=\"time\"],html[data-uix=\"2099\"] .card select,html[data-uix=\"2099\"] .tpl-picker select,html[data-uix=\"2099\"] .modal input{background:var(--surface-2);border-color:var(--border-strong);border-radius:13px;color:var(--text)}html[data-uix=\"2099\"] .switch .track{background:rgba(120,170,255,.28)}html[data-uix=\"2099\"] .switch input:checked + .track{background:linear-gradient(90deg,#06b6d4,#7c5cff);box-shadow:var(--uix-glow)}html[data-uix=\"2099\"] .sh-chip{background:var(--surface-2);border-color:var(--border-strong)}html[data-uix=\"2099\"] .sh-chip.active{background:linear-gradient(135deg,rgba(34,211,238,.28),rgba(124,92,255,.38));border-color:rgba(34,211,238,.65);color:#fff;box-shadow:var(--uix-glow)}html[data-uix=\"2099\"]:not([data-theme=\"dark\"]) .sh-chip.active{color:#0a1530}html[data-uix=\"2099\"] .sh-chip.day.active{background:linear-gradient(135deg,#22d3ee,#06b6d4);border-color:#22d3ee;color:#02131c;box-shadow:var(--uix-glow)}html[data-uix=\"2099\"] .sh-chip.week.active{background:linear-gradient(135deg,#4f46e5,#7c5cff);border-color:#7c5cff;color:#fff}html[data-uix=\"2099\"] .sh-btn{background:var(--surface-2);border-color:var(--border-strong);color:var(--text)}html[data-uix=\"2099\"] .modal-back{background:rgba(2,6,16,.66);backdrop-filter:blur(8px)}html[data-uix=\"2099\"] .modal{background:var(--uix-solid);border:1px solid rgba(120,190,255,.30);border-radius:26px;box-shadow:0 0 0 1px rgba(34,211,238,.10),0 40px 90px rgba(0,0,0,.6),0 0 70px rgba(124,92,255,.20)}html[data-uix=\"2099\"] .toast{background:var(--uix-solid);border:1px solid var(--border-strong);border-inline-start-width:4px;border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.5),var(--uix-glow)}html[data-uix=\"2099\"] #login-screen{background:radial-gradient(900px 520px at 86% -10%,rgba(124,92,255,.46),transparent 60%),radial-gradient(800px 560px at -6% 112%,rgba(34,211,238,.38),transparent 60%),linear-gradient(160deg,#030712 0%,#071228 55%,#04101f 100%)}html[data-uix=\"2099\"] .login-grid{opacity:.8}html[data-uix=\"2099\"] .login-box{--text:#e9f3ff;--text-muted:#8fa7cc;--border:rgba(120,190,255,.22);--surface:rgba(255,255,255,.04);color:#e9f3ff;background:rgba(10,18,38,.70);backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);border:1px solid rgba(120,190,255,.30);border-radius:30px;box-shadow:0 0 0 1px rgba(34,211,238,.08),0 40px 100px rgba(0,0,0,.6),0 0 90px rgba(124,92,255,.24)}html[data-uix=\"2099\"] .login-box .login-logo{filter:drop-shadow(0 0 22px rgba(34,211,238,.55))}html[data-uix=\"2099\"] .uni-name{color:#e9f3ff;text-shadow:0 0 24px rgba(34,211,238,.35)}html[data-uix=\"2099\"] .uni-sub{color:#67e8f9}html[data-uix=\"2099\"] .uni-eng{color:#7a93bd}html[data-uix=\"2099\"] .login-box input{background:rgba(255,255,255,.05);border-color:rgba(120,190,255,.26);color:#e9f3ff;border-radius:15px}html[data-uix=\"2099\"] .login-box input:focus{background:rgba(255,255,255,.09);border-color:#22d3ee;box-shadow:0 0 0 4px rgba(34,211,238,.22)}html[data-uix=\"2099\"] .login-box button.primary{background:linear-gradient(135deg,#6d4aff,#06b6d4);border-radius:15px;box-shadow:0 14px 36px rgba(34,211,238,.34),inset 0 1px 0 rgba(255,255,255,.28)}html[data-uix=\"2099\"] .field .pw-eye:hover{background:rgba(255,255,255,.1);color:#fff}html[data-uix=\"2099\"] .login-foot{color:#6f86ad}html[data-uix] .page,html[data-uix] .cover-page,html[data-uix] .sp-page{--navy:#0b1f3a;--navy-2:#122c4f;--navy-line:#22406b;--gold:#c99a2e;--gold-dark:#a97f1e;--gold-soft:#fbf3dd;--text:#0f1b2d;--text-muted:#5a6a83;--border:#e1e7f0;--font-ui:'Vazirmatn','Segoe UI',Tahoma,Arial,sans-serif;--radius-md:14px;--shadow-md:0 10px 30px rgba(11,31,58,.10)}html[data-uix][data-theme=\"dark\"] .page,html[data-uix][data-theme=\"dark\"] .cover-page{--gold-soft:#2a2410}}";
+var PRESET_2099="@media screen{html[data-uix=\"2099\"]{--uix-glow:0 0 26px rgba(34,211,238,.30);--uix-solid:#0b1428;--bg:#050912;--surface:rgba(14,24,46,.74);--surface-2:rgba(24,40,72,.60);--surface-3:rgba(36,58,100,.62);--border:rgba(120,170,255,.16);--border-strong:rgba(120,190,255,.34);--text:#e9f3ff;--text-muted:#8fa7cc;--gold:#22d3ee;--gold-dark:#67e8f9;--gold-soft:rgba(34,211,238,.13);--teal:#2dd4a7;--teal-dark:#5eead4;--blue:#7c5cff;--blue-dark:#9b82ff;--danger:#ff4d73;--danger-dark:#ff8aa2;--navy:#0a1630;--navy-2:#10224a;--navy-line:#27406a;--table-head:rgba(34,58,104,.72);--table-hover:rgba(34,211,238,.08);--ring:0 0 0 3px rgba(34,211,238,.36);--card-shadow:0 0 0 1px rgba(120,190,255,.05),0 18px 50px rgba(0,0,0,.5),0 0 44px rgba(34,211,238,.05);--shadow-sm:0 1px 2px rgba(0,0,0,.4);--shadow-md:0 14px 40px rgba(0,0,0,.5);--shadow-lg:0 30px 80px rgba(0,0,0,.65);--radius-sm:12px;--radius-md:18px;--radius-lg:26px;color-scheme:dark;}html[data-uix=\"2099\"]:not([data-theme=\"dark\"]){--uix-glow:0 0 22px rgba(8,145,178,.22);--uix-solid:#f6faff;--bg:#e7efff;--surface:rgba(255,255,255,.78);--surface-2:rgba(238,245,255,.82);--surface-3:rgba(222,234,255,.9);--border:rgba(60,100,200,.15);--border-strong:rgba(60,110,210,.32);--text:#0a1530;--text-muted:#4b5f86;--gold:#0891b2;--gold-dark:#0e7490;--gold-soft:rgba(8,145,178,.11);--teal:#059669;--teal-dark:#047857;--blue:#6d4aff;--blue-dark:#5a38e6;--danger:#e11d48;--danger-dark:#be123c;--table-head:rgba(214,229,255,.85);--table-hover:rgba(8,145,178,.07);--ring:0 0 0 3px rgba(8,145,178,.3);--card-shadow:0 0 0 1px rgba(60,100,200,.06),0 14px 40px rgba(40,70,140,.12);--shadow-sm:0 1px 2px rgba(40,70,140,.12);--shadow-md:0 12px 34px rgba(40,70,140,.16);--shadow-lg:0 26px 70px rgba(40,70,140,.26);color-scheme:light;}html[data-uix=\"2099\"]{background:var(--bg)}html[data-uix=\"2099\"] body{background:transparent}html[data-uix=\"2099\"] ::selection{background:rgba(34,211,238,.35)}html[data-uix=\"2099\"] *{scrollbar-color:rgba(34,211,238,.38) transparent}html[data-uix=\"2099\"] body::before{content:\"\";position:fixed;inset:-20vmax;z-index:-2;pointer-events:none;background:radial-gradient(42vmax 32vmax at 14% 8%,rgba(124,92,255,.38),transparent 62%),radial-gradient(40vmax 30vmax at 88% 18%,rgba(34,211,238,.30),transparent 62%),radial-gradient(46vmax 34vmax at 50% 108%,rgba(236,72,153,.20),transparent 62%);animation:uix-aurora 30s ease-in-out infinite alternate}html[data-uix=\"2099\"]:not([data-theme=\"dark\"]) body::before{opacity:.5}html[data-uix=\"2099\"] body::after{content:\"\";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(120,190,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,190,255,.06) 1px,transparent 1px);background-size:52px 52px;-webkit-mask-image:radial-gradient(ellipse at 50% 28%,#000 22%,transparent 78%);mask-image:radial-gradient(ellipse at 50% 28%,#000 22%,transparent 78%)}html[data-uix=\"2099\"]:not([data-theme=\"dark\"]) body::after{background-image:linear-gradient(rgba(60,100,200,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(60,100,200,.07) 1px,transparent 1px)}@keyframes uix-aurora{from{transform:translate3d(-2%,-1%,0) rotate(0deg) scale(1)}to{transform:translate3d(3%,2%,0) rotate(6deg) scale(1.08)}}html.uix-noaurora body::before{display:none !important}html.uix-nogrid body::after{display:none !important}html.uix-noglow{--uix-glow:0 0 0 0 transparent !important}html[data-uix=\"2099\"] .header-panel{background:linear-gradient(180deg,rgba(6,12,28,.90),rgba(9,18,40,.84));backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:inset 1px 0 0 rgba(34,211,238,.28),-24px 0 64px rgba(0,0,0,.38)}html[data-uix=\"2099\"] .sb-brand{border-bottom-color:rgba(120,190,255,.14)}html[data-uix=\"2099\"] .sb-brand .hdr-logo{border-radius:15px;box-shadow:0 0 0 1px rgba(34,211,238,.55),var(--uix-glow),0 6px 18px rgba(0,0,0,.4)}html[data-uix=\"2099\"] .sb-brand .ht-sub{color:#67e8f9}html[data-uix=\"2099\"] .nav-label{color:rgba(103,232,249,.62);letter-spacing:1.6px}html[data-uix=\"2099\"] .tab{border-radius:14px;color:#a9bee0}html[data-uix=\"2099\"] .tab:hover{background:rgba(34,211,238,.09);color:#fff}html[data-uix=\"2099\"] .tab.active{background:linear-gradient(135deg,rgba(34,211,238,.24),rgba(124,92,255,.30));color:#fff;box-shadow:inset 0 0 0 1px rgba(34,211,238,.55),var(--uix-glow)}html[data-uix=\"2099\"] .tab.active .ic{filter:drop-shadow(0 0 6px #22d3ee)}html[data-uix=\"2099\"] .tab .count{background:rgba(34,211,238,.14)}html[data-uix=\"2099\"] .sb-foot{background:rgba(34,211,238,.06);border-color:rgba(120,190,255,.16);border-radius:16px}html[data-uix=\"2099\"] .av{background:linear-gradient(135deg,#22d3ee,#7c5cff);color:#04101c}html[data-uix=\"2099\"] body.sb-open .header-panel{box-shadow:inset 1px 0 0 rgba(34,211,238,.28),-18px 0 60px rgba(0,0,0,.6)}html[data-uix=\"2099\"] .topbar{background:rgba(5,9,18,.50);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border-bottom-color:rgba(120,190,255,.16)}html[data-uix=\"2099\"]:not([data-theme=\"dark\"]) .topbar{background:rgba(255,255,255,.55)}html[data-uix=\"2099\"] .topbar h1{text-shadow:0 0 22px rgba(34,211,238,.35);letter-spacing:.2px}html[data-uix=\"2099\"] .tb-user{background:var(--surface);backdrop-filter:blur(12px);border-color:var(--border-strong)}html[data-uix=\"2099\"] .ibtn{background:var(--surface);backdrop-filter:blur(12px);border-radius:14px;border-color:var(--border-strong)}html[data-uix=\"2099\"] .ibtn:hover{background:var(--surface-3);border-color:var(--gold);box-shadow:var(--uix-glow)}html[data-uix=\"2099\"] .bottom-nav{background:rgba(6,12,28,.82);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border-top-color:rgba(34,211,238,.25);box-shadow:0 -10px 40px rgba(0,0,0,.5)}html[data-uix=\"2099\"]:not([data-theme=\"dark\"]) .bottom-nav{background:rgba(255,255,255,.8)}html[data-uix=\"2099\"] .bn-item.active{background:rgba(34,211,238,.15);color:#67e8f9}html[data-uix=\"2099\"]:not([data-theme=\"dark\"]) .bn-item.active{color:#0e7490}html[data-uix=\"2099\"] .bn-item.active::before{background:#22d3ee;box-shadow:0 0 12px #22d3ee}html[data-uix=\"2099\"] .card,html[data-uix=\"2099\"] .action-bar,html[data-uix=\"2099\"] .sheet-toolbar{background:var(--surface);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border:1px solid var(--border);border-top-color:rgba(120,200,255,.30);border-radius:22px;box-shadow:var(--card-shadow)}html[data-uix=\"2099\"] .card h3{text-shadow:0 0 18px rgba(34,211,238,.22)}html[data-uix=\"2099\"] .admin-toolbar,html[data-uix=\"2099\"] .ab-group,html[data-uix=\"2099\"] .setting-tile{background:var(--surface-2);border-color:var(--border);border-radius:16px}html[data-uix=\"2099\"] .setting-tile:hover{border-color:var(--gold);box-shadow:var(--uix-glow)}html[data-uix=\"2099\"] .empty-state{background:var(--surface);backdrop-filter:blur(12px);border-color:var(--border-strong);border-radius:22px}html[data-uix=\"2099\"] .perm-check{background:var(--surface-2);border-color:var(--border-strong)}html[data-uix=\"2099\"] .perm-check:hover{border-color:var(--gold)}html[data-uix=\"2099\"] .tag-super{background:var(--gold-soft);color:var(--gold-dark);border-color:rgba(34,211,238,.45)}html[data-uix=\"2099\"] .admin-table thead th,html[data-uix=\"2099\"] .staff-table thead th{background:var(--table-head);color:#9fd8ee;letter-spacing:.3px}html[data-uix=\"2099\"]:not([data-theme=\"dark\"]) .admin-table thead th,html[data-uix=\"2099\"]:not([data-theme=\"dark\"]) .staff-table thead th{color:#2b4d7a}html[data-uix=\"2099\"] .btn{border-radius:14px;border:1px solid rgba(255,255,255,.14);color:#fff;background:linear-gradient(135deg,#6d4aff,#2563eb 55%,#06b6d4);box-shadow:0 8px 22px rgba(79,70,229,.34),inset 0 1px 0 rgba(255,255,255,.26)}html[data-uix=\"2099\"] .btn:hover{filter:brightness(1.1);box-shadow:0 10px 30px rgba(34,211,238,.38),var(--uix-glow),inset 0 1px 0 rgba(255,255,255,.3)}html[data-uix=\"2099\"] .btn.gold{background:linear-gradient(135deg,#22d3ee,#06b6d4 60%,#0ea5e9);color:#02131c}html[data-uix=\"2099\"] .btn.teal{background:linear-gradient(135deg,#10b981,#06b6d4)}html[data-uix=\"2099\"] .btn.danger{background:linear-gradient(135deg,#ff4d73,#e11d48);box-shadow:0 8px 22px rgba(225,29,72,.35),inset 0 1px 0 rgba(255,255,255,.22)}html[data-uix=\"2099\"] .btn.ghost{background:var(--surface-2);border:1px solid var(--border-strong);color:var(--text);box-shadow:none}html[data-uix=\"2099\"] .btn.ghost:hover{border-color:var(--gold);box-shadow:var(--uix-glow);filter:none}html[data-uix=\"2099\"] .action-bar input,html[data-uix=\"2099\"] .action-bar select,html[data-uix=\"2099\"] .admin-toolbar input[type=\"text\"],html[data-uix=\"2099\"] .admin-toolbar input[type=\"search\"],html[data-uix=\"2099\"] .admin-toolbar input[type=\"date\"],html[data-uix=\"2099\"] .admin-toolbar input[type=\"time\"],html[data-uix=\"2099\"] .admin-toolbar select,html[data-uix=\"2099\"] .card input[type=\"search\"],html[data-uix=\"2099\"] .card input[type=\"date\"],html[data-uix=\"2099\"] .card input[type=\"time\"],html[data-uix=\"2099\"] .card select,html[data-uix=\"2099\"] .tpl-picker select,html[data-uix=\"2099\"] .modal input{background:var(--surface-2);border-color:var(--border-strong);border-radius:13px;color:var(--text)}html[data-uix=\"2099\"] .switch .track{background:rgba(120,170,255,.28)}html[data-uix=\"2099\"] .switch input:checked + .track{background:linear-gradient(90deg,#06b6d4,#7c5cff);box-shadow:var(--uix-glow)}html[data-uix=\"2099\"] .sh-chip{background:var(--surface-2);border-color:var(--border-strong)}html[data-uix=\"2099\"] .sh-chip.active{background:linear-gradient(135deg,rgba(34,211,238,.28),rgba(124,92,255,.38));border-color:rgba(34,211,238,.65);color:#fff;box-shadow:var(--uix-glow)}html[data-uix=\"2099\"]:not([data-theme=\"dark\"]) .sh-chip.active{color:#0a1530}html[data-uix=\"2099\"] .sh-chip.day.active{background:linear-gradient(135deg,#22d3ee,#06b6d4);border-color:#22d3ee;color:#02131c;box-shadow:var(--uix-glow)}html[data-uix=\"2099\"] .sh-chip.week.active{background:linear-gradient(135deg,#4f46e5,#7c5cff);border-color:#7c5cff;color:#fff}html[data-uix=\"2099\"] .sh-btn{background:var(--surface-2);border-color:var(--border-strong);color:var(--text)}html[data-uix=\"2099\"] .modal-back{background:rgba(2,6,16,.66);backdrop-filter:blur(8px)}html[data-uix=\"2099\"] .modal{background:var(--uix-solid);border:1px solid rgba(120,190,255,.30);border-radius:26px;box-shadow:0 0 0 1px rgba(34,211,238,.10),0 40px 90px rgba(0,0,0,.6),0 0 70px rgba(124,92,255,.20)}html[data-uix=\"2099\"] .toast{background:var(--uix-solid);border:1px solid var(--border-strong);border-inline-start-width:4px;border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.5),var(--uix-glow)}html[data-uix=\"2099\"] #login-screen{background:radial-gradient(900px 520px at 86% -10%,rgba(124,92,255,.46),transparent 60%),radial-gradient(800px 560px at -6% 112%,rgba(34,211,238,.38),transparent 60%),linear-gradient(160deg,#030712 0%,#071228 55%,#04101f 100%)}html[data-uix=\"2099\"] .login-grid{opacity:.8}html[data-uix=\"2099\"] .login-box{--text:#e9f3ff;--text-muted:#8fa7cc;--border:rgba(120,190,255,.22);--surface:rgba(255,255,255,.04);color:#e9f3ff;background:rgba(10,18,38,.70);backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);border:1px solid rgba(120,190,255,.30);border-radius:30px;box-shadow:0 0 0 1px rgba(34,211,238,.08),0 40px 100px rgba(0,0,0,.6),0 0 90px rgba(124,92,255,.24)}html[data-uix=\"2099\"] .login-box .login-logo{filter:drop-shadow(0 0 22px rgba(34,211,238,.55))}html[data-uix=\"2099\"] .uni-name{color:#e9f3ff;text-shadow:0 0 24px rgba(34,211,238,.35)}html[data-uix=\"2099\"] .uni-sub{color:#67e8f9}html[data-uix=\"2099\"] .uni-eng{color:#7a93bd}html[data-uix=\"2099\"] .login-box input{background:rgba(255,255,255,.05);border-color:rgba(120,190,255,.26);color:#e9f3ff;border-radius:15px}html[data-uix=\"2099\"] .login-box input:focus{background:rgba(255,255,255,.09);border-color:#22d3ee;box-shadow:0 0 0 4px rgba(34,211,238,.22)}html[data-uix=\"2099\"] .login-box button.primary{background:linear-gradient(135deg,#6d4aff,#06b6d4);border-radius:15px;box-shadow:0 14px 36px rgba(34,211,238,.34),inset 0 1px 0 rgba(255,255,255,.28)}html[data-uix=\"2099\"] .field .pw-eye:hover{background:rgba(255,255,255,.1);color:#fff}html[data-uix=\"2099\"] .login-foot{color:#6f86ad}}";
 var COLOR_KEYS=['gold','teal','blue','navy','danger','bg','surface','text','muted','border'];
 var MAIN_COLORS=['headBg','headColor','line','outer','zebra','titleColor'];
 var SCHED_COLORS=['navy','gold','zebra','grid'];
+var THEMES={"main":[{"id":"classic","l":"کلاسیک","outer":"#0f1b2d","border":"#33465f","line":"1px","head":"#f2f5fa","headc":"#0f1b2d","alt":"#ffffff","pad":"6px","builtin":1,"x":""},{"id":"epu","l":"ڕەسمی EPU","outer":"#0b1f3a","border":"#22406b","line":"1px","head":"#0b1f3a","headc":"#ffffff","alt":"#f4f7fb","pad":"6px","builtin":1,"x":""},{"id":"minimal","l":"مینیماڵ","outer":"#cbd5e1","border":"#e5e9f0","line":"1px","head":"#ffffff","headc":"#0f1b2d","alt":"#ffffff","pad":"9px","builtin":1,"x":""},{"id":"zebra","l":"ڕیزە ڕەنگاوڕەنگ","outer":"#0f1b2d","border":"#33465f","line":"1px","head":"#f2f5fa","headc":"#0f1b2d","alt":"#eef2f8","pad":"6px","builtin":1,"x":""},{"id":"bold","l":"پەڕگری تۆخ","outer":"#0f1b2d","border":"#0f1b2d","line":"2px","head":"#0f1b2d","headc":"#ffffff","alt":"#ffffff","pad":"6px","builtin":1,"x":""},{"id":"ocean","l":"ئۆقیانوس","outer":"#0b3a5c","border":"#7fa8c7","line":"1px","head":"#0b4f7c","headc":"#ffffff","alt":"#eaf3fa","pad":"6px","builtin":0,"x":""},{"id":"emerald","l":"زمرود (سەوز)","outer":"#0b4f3c","border":"#86bba8","line":"1px","head":"#0f6b50","headc":"#ffffff","alt":"#eef8f3","pad":"6px","builtin":0,"x":""},{"id":"royal","l":"شاهانە (ئەرخەوانی)","outer":"#3b1f6b","border":"#aa9dd2","line":"1px","head":"#4c2a85","headc":"#ffffff","alt":"#f3effa","pad":"6px","builtin":0,"x":""},{"id":"gold","l":"زێڕین","outer":"#8a6a1a","border":"#d9c28a","line":"1px","head":"#c99a2e","headc":"#1b1205","alt":"#fbf5e4","pad":"6px","builtin":0,"x":""},{"id":"slate","l":"گرافیتی","outer":"#334155","border":"#94a3b8","line":"1px","head":"#475569","headc":"#ffffff","alt":"#f1f5f9","pad":"6px","builtin":0,"x":""},{"id":"crimson","l":"سووری شکۆ","outer":"#7f1d1d","border":"#d8a5a5","line":"1px","head":"#9b1c1c","headc":"#ffffff","alt":"#fbf0f0","pad":"6px","builtin":0,"x":""},{"id":"sunset","l":"ئاوابوون (پرتەقاڵی)","outer":"#9a3412","border":"#e0b79a","line":"1px","head":"#c2410c","headc":"#ffffff","alt":"#fff6ed","pad":"6px","builtin":0,"x":""},{"id":"ink","l":"ڕەش و سپی (کەم مەرەکەب)","outer":"#000000","border":"#000000","line":"1px","head":"#e6e6e6","headc":"#000000","alt":"#f5f5f5","pad":"6px","builtin":0,"x":""},{"id":"double","l":"چوارچێوەی دووانە","outer":"#0b1f3a","border":"#5a6f8f","line":"1px","head":"#f2f5fa","headc":"#0b1f3a","alt":"#ffffff","pad":"6px","builtin":0,"x":"{S}{border:5px double #0b1f3a}"},{"id":"pastel","l":"نەرم (پاستێل)","outer":"#94a3b8","border":"#d7dfeb","line":"1px","head":"#e8f0fb","headc":"#1e3a5f","alt":"#f7faff","pad":"8px","builtin":0,"x":"{S}{border-width:1px}"}],"sched":[{"id":"default","l":"کلاسیک EPU","builtin":1,"v":{}},{"id":"ocean","l":"ئۆقیانوس","builtin":0,"v":{"navy":"#0b3a5c","navy2":"#0f4d7a","line":"#2a6a99","gold":"#1e8fc4","goldd":"#14729f","grid":"#c9dcea","zebra":"#eef6fb","cbm":["#2e7fd0","#1f6bbd","#15508f"],"cbe":["#46b6e8","#1e8fc4","#14729f"],"ntc":"#0e4d73","cbb":"#2a5f8e"}},{"id":"emerald","l":"زمرود (سەوز)","builtin":0,"v":{"navy":"#0b4f3c","navy2":"#0f6b50","line":"#1f7a5e","gold":"#c99a2e","goldd":"#a97f1e","grid":"#cfe3da","zebra":"#f0f8f4","cbm":["#1f9d76","#168a65","#0f6d4e"],"cbe":["#dcae3f","#c99a2e","#a97f1e"],"ntc":"#2f5d4a","cbb":"#1f6b52"}},{"id":"royal","l":"شاهانە (ئەرخەوانی)","builtin":0,"v":{"navy":"#3b1f6b","navy2":"#4c2a85","line":"#5b3a9a","gold":"#d4a72c","goldd":"#b08718","grid":"#dcd3ee","zebra":"#f6f2fc","cbm":["#7a52c8","#6b3fb8","#52308f"],"cbe":["#e2b93e","#d4a72c","#b08718"],"ntc":"#4c2a85","cbb":"#4c2a85"}},{"id":"crimson","l":"سووری شکۆ","builtin":0,"v":{"navy":"#7f1d1d","navy2":"#9b1c1c","line":"#b23a3a","gold":"#d9a441","goldd":"#b8832a","grid":"#ecd0d0","zebra":"#fbf1f1","cbm":["#c0392b","#a93226","#7f1d1d"],"cbe":["#e0b45a","#d9a441","#b8832a"],"ntc":"#7f1d1d","cbb":"#8f2525"}},{"id":"slate","l":"گرافیتی","builtin":0,"v":{"navy":"#1f2937","navy2":"#334155","line":"#475569","gold":"#94a3b8","goldd":"#64748b","grid":"#d5dbe4","zebra":"#f3f5f8","cbm":["#475569","#334155","#1f2937"],"cbe":["#94a3b8","#7b8aa0","#64748b"],"ntc":"#475569","cbb":"#334155"}},{"id":"sunset","l":"ئاوابوون (پرتەقاڵی)","builtin":0,"v":{"navy":"#7c2d12","navy2":"#9a3412","line":"#c2410c","gold":"#f59e0b","goldd":"#d97706","grid":"#f1d9c4","zebra":"#fff6ed","cbm":["#ea580c","#d9480f","#b4380a"],"cbe":["#fbbf24","#f59e0b","#d97706"],"ntc":"#7c2d12","cbb":"#9a3412"}},{"id":"ink","l":"ڕەش و سپی (کەم مەرەکەب)","builtin":0,"v":{"navy":"#111111","navy2":"#222222","line":"#444444","gold":"#555555","goldd":"#333333","grid":"#bdbdbd","zebra":"#f2f2f2","cbm":["#444444","#222222","#000000"],"cbe":["#888888","#666666","#444444"],"ntc":"#333333","cbb":"#222222"}}]};
+/* پێوانەکانی خشتەی هاتن و ڕۆشتن (بە ملم): ناوەوەی لاپەڕە ٢٥٩ ملم پانە و ١٨٨ ملم بەرزە (A4 لاندسکەیپ). */
+var PAGE_MM=259, AVAIL_MM=186, HEAD_MM=42;
+var DEF_NUM_W=10.5, DEF_NAME_W=76.5, DEF_ROW_H=11, DEF_ROWS=12;
+var MAIN_NUMS={nameScale:[60,200,100,1],headScale:[70,140,100,1],numW:[6,20,0,.5],nameW:[40,120,0,.5],rowH:[8,30,0,.5],rows:[6,16,0,1],lineW:[1,4,0,1],outerW:[1,6,0,1]};
+var SCHED_NUMS={nameScale:[60,160,100,1],numW:[4,16,0,1],nameW:[20,50,0,1],chkW:[8,20,0,1]};
 var COVER_COLORS=['frame','accent','uni','inst','title','sub'];
 var CARD_COLORS=['head','head2','strip','stripText','label','border'];
 var CARD_TEXT_KEYS=['strip','lName','lDept','lBlood','lSpec','lBirth','eName','eDept','eSpec','eIssued','eExpires','eMobile'];
@@ -960,6 +995,10 @@ function fnt(v){ v=typeof v==='string'?v.trim():''; return (v&&FONTRE.test(v))?v
 function txt(v,max){ return String(v==null?'':v).replace(/[\u0000-\u001f\u007f<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,max); }
 function cols(src,keys){ var o={}; keys.forEach(function(k){ var c=src&&src[k]; if(typeof c==='string'&&HEX.test(c)) o[k]=c.toLowerCase(); }); return o; }
 function assign(a,b){ for(var k in b) a[k]=b[k]; return a; }
+/* ژمارە ئیختیارییەکان: تەنها ئەگەر لە بنەڕەت جیاواز بن دەخرێنە ناو ڕێکخستنەکان (ڕێکخستنی کۆن وەک خۆی دەمێنێت) */
+function nums(src,spec,o){ for(var k in spec){ var sp=spec[k], v=Number(src&&src[k]); if(!isFinite(v)||v<=0) continue;
+  v=Math.min(sp[1],Math.max(sp[0],Math.round(v/sp[3])*sp[3])); v=Math.round(v*100)/100; if(v!==sp[2]) o[k]=v; } return o; }
+function themeId(v,kind){ var l=THEMES[kind]; for(var i=0;i<l.length;i++) if(l[i].id===v&&v!=='classic'&&v!=='default') return v; return ''; }
 /* هەمان پشکنینی سێرڤەر (cleanUiConfig) — بۆ کاشی ناوخۆیی و هاوردەکردنی فایل */
 function norm(raw){
   var r=(raw&&typeof raw==='object')?raw:{}, o=defCfg();
@@ -979,7 +1018,9 @@ function norm(raw){
   o.customCss=String(r.customCss==null?'':r.customCss).replace(/<\/?style[^>]*>/gi,'').replace(/\u0000/g,'').slice(0,20000);
   var pm=(r.print&&r.print.main)||{}, ps=(r.print&&r.print.sched)||{}, pc=(r.print&&r.print.cover)||{};
   o.print.main=assign({font:fnt(pm.font),scale:num(pm.scale,80,130,100)},cols(pm,MAIN_COLORS));
+  nums(pm,MAIN_NUMS,o.print.main); var mt=themeId(pm.theme,'main'); if(mt) o.print.main.theme=mt;
   o.print.sched=assign({font:fnt(ps.font)},cols(ps,SCHED_COLORS));
+  nums(ps,SCHED_NUMS,o.print.sched); var st=themeId(ps.theme,'sched'); if(st) o.print.sched.theme=st;
   o.print.cover=assign({font:fnt(pc.font),scale:num(pc.scale,70,140,100)},cols(pc,COVER_COLORS));
   var cd=r.card||{}; o.card=assign({font:fnt(cd.font),scale:num(cd.scale,80,130,100),texts:{}},cols(cd,CARD_COLORS));
   var ct=cd.texts||{}; CARD_TEXT_KEYS.forEach(function(k){ var t=txt(ct[k],40); if(t) o.card.texts[k]=t; });
@@ -1049,24 +1090,63 @@ function styleCss(c){
   if(u.zoom!==100) o.push('@media screen{html[data-uix]{zoom:'+(u.zoom/100)+'}}','@media print{html[data-uix]{zoom:1 !important}}');
   return o.join('\n');
 }
-function mainCss(c){
+/* دەرئەنجامی پێوانەکانی خشتەی هاتن و ڕۆشتن: بەرزی ڕیز هەمیشە بەو شێوەیە سنووردار دەکرێت کە هەموو لاپەڕەکە لە یەک A4 بگونجێت */
+function mainFit(m){
+  m=m||{}; var hs=(m.headScale||100)/100, rows=m.rows||DEF_ROWS, want=m.rowH||DEF_ROW_H, head=HEAD_MM*Math.max(1,hs);
+  var max=Math.floor((AVAIL_MM-head)/rows*10)/10, row=Math.min(want,max), num=m.numW||DEF_NUM_W, name=m.nameW||DEF_NAME_W;
+  return {rows:rows,want:want,max:max,row:row,clamped:row<want,num:num,name:name,io:Math.round((PAGE_MM-num-name)/10*10)/10,head:head,
+    font:Math.round(Math.min(19*((m.scale||100)/100)*((m.nameScale||100)/100),row*2.34)*10)/10};
+}
+function hasSize(m){ return !!(m.nameScale||m.headScale||m.numW||m.nameW||m.rowH||m.rows||m.outerW); }
+function r1(x){ return Math.round(x*10)/10; }
+/* S = scope: '#app' (خشتەی ڕاستەقینە) یان '.uxs-pg' (پێشبینینی ڕێکخستنەکان) */
+function mainCss(c,S,asPrint){
+  S=S||'#app'; var T=S==='#app'?'#app .page>table.att':S+'>table.att', SS=S+S;
   var m=c.print.main, o=[], vars=[];
   if(m.headBg) vars.push('--att-head-bg:'+m.headBg); if(m.headColor) vars.push('--att-head-color:'+m.headColor);
   if(m.line) vars.push('--att-border:'+m.line); if(m.outer) vars.push('--att-outer:'+m.outer); if(m.zebra) vars.push('--att-row-alt:'+m.zebra);
-  if(vars.length) o.push('#app#app,#app#app[class]{'+vars.join(';')+'}');
-  if(m.titleColor) o.push('#app .title-text{color:'+m.titleColor+'}');
-  if(m.font){ var f=fam(m.font,"var(--font-doc)"); o.push('#app table.att th,#app table.att td,#app .name-text,#app .title-text,#app .day-name,#app .date-display{font-family:'+f+'}'); }
+  if(m.lineW) vars.push('--att-line:'+m.lineW+'px');
+  if(vars.length) o.push(SS+','+SS+'[class]{'+vars.join(';')+'}');
+  if(m.lineW>2) o.push(SS+' .multi-table-container{--att-line:2px}');   // بەشی کارگوزار: هێڵی ئەستوور تەنها تا ٢ پیکسێل
+  if(m.titleColor) o.push(S+' .title-text{color:'+m.titleColor+'}');
+  if(m.font){ var f=fam(m.font,"var(--font-doc)"); o.push(S+' table.att th,'+S+' table.att td,'+S+' .name-text,'+S+' .title-text,'+S+' .day-name,'+S+' .date-display{font-family:'+f+'}'); }
   if(m.scale!==100){ var s=m.scale/100;
-    o.push('#app .name-text{font-size:calc(18px*'+s+')}','#app .title-text{font-size:calc(17px*'+s+')}','#app table.att thead th{font-size:calc(16px*'+s+')}');
-    o.push('@media print{#app .name-text{font-size:calc(19px*'+s+') !important}#app .title-text{font-size:calc(16px*'+s+') !important}#app table.att thead th{font-size:calc(13px*'+s+') !important}#app .day-name{font-size:calc(12px*'+s+') !important}}'); }
+    o.push(S+' .name-text{font-size:calc(18px*'+s+')}',S+' .title-text{font-size:calc(17px*'+s+')}',S+' table.att thead th{font-size:calc(16px*'+s+')}');
+    var pr=S+' .name-text{font-size:calc(19px*'+s+') !important}'+S+' .title-text{font-size:calc(16px*'+s+') !important}'+S+' table.att thead th{font-size:calc(13px*'+s+') !important}'+S+' .day-name{font-size:calc(12px*'+s+') !important}';
+    if(s>1.05){ var cc=S+' .multi-table-container ';   // بەشی کارگوزار (چەند خشتە لە یەک A4): قەبارە لە ٥٪ زیاتر نەچێت تاکو لە یەک لاپەڕە بمێنێتەوە
+      pr+=cc+'.name-text{font-size:calc(19px*1.05) !important}'+cc+'.title-text{font-size:calc(16px*1.05) !important}'+cc+'table.att thead th{font-size:calc(13px*1.05) !important}'+cc+'.day-name{font-size:calc(12px*1.05) !important}'; }
+    o.push(asPrint?pr:'@media print{'+pr+'}'); }
+  if(hasSize(m)){
+    var q=mainFit(m), sc=(m.scale||100)/100, hs=(m.headScale||100)/100;
+    o.push(T+' tbody td{height:'+q.row+'mm !important}');
+    o.push(T+' .name-text{font-size:calc('+q.font+'px * var(--k,1)) !important;line-height:1.2}');
+    if(m.headScale) o.push(T+' thead th{font-size:'+r1(13*sc*hs)+'px !important}',T+' .day-name{font-size:'+r1(12*sc*hs)+'px !important}',T+' .title-text{font-size:'+r1(16*sc*hs)+'px !important}');
+    if(m.numW||m.nameW) o.push(S+' table.att col.c-num{width:'+q.num+'mm !important}',S+' table.att col.c-name{width:'+q.name+'mm !important}');
+    if(m.outerW){ o.push(SS+' table.att{border-width:'+m.outerW+'px !important}'); if(m.outerW>3) o.push(SS+' .multi-table-container table.att{border-width:3px !important}'); }
+  }
   return o.join('\n');
 }
+/* ستوونەکانی خشتەی دەوام (بە %): ژمارە، ناو، بەیانی، ئێوارە، تێبینی (باقی). تێبینی هەمیشە لانی کەم ١٠٪ */
+function schedCols(s){
+  var n=s.numW||8, m=s.nameW||34, c=s.chkW||13, t=100-n-m-2*c;
+  if(t<10){ var d=10-t, r=Math.min(d,m-20); m-=r; d-=r;
+    if(d>0){ r=Math.min(d/2,c-8); c-=r; d-=2*r; } if(d>0){ r=Math.min(d,n-4); n-=r; d-=r; } t=100-n-m-2*c; }
+  return {n:r1(n),m:r1(m),c:r1(c),t:r1(t)};
+}
+var SCHED_VAR={navy:'--navy',navy2:'--navy-2',line:'--navy-line',gold:'--gold',goldd:'--gold-dark',grid:'--grid',zebra:'--zebra',ntc:'--ntc',cbb:'--cb-bd'};
+function schedTheme(id){ var l=THEMES.sched; for(var i=0;i<l.length;i++) if(l[i].id===id) return l[i]; return null; }
 function schedCss(c){
-  var s=c.print.sched, o=[], vars=[]; SCHED_COLORS.forEach(function(k){ if(s[k]) vars.push('--'+k+':'+s[k]); });
+  var s=c.print.sched, o=[], vars=[], P='html .sp-page.sp-page';
+  var th=s.theme&&schedTheme(s.theme);
+  if(th){ var v=th.v; for(var k in SCHED_VAR) if(v[k]) vars.push(SCHED_VAR[k]+':'+v[k]);
+    if(v.cbm) vars.push('--cbm-1:'+v.cbm[0],'--cbm-2:'+v.cbm[1],'--cbm-3:'+v.cbm[2]); if(v.cbe) vars.push('--cbe-1:'+v.cbe[0],'--cbe-2:'+v.cbe[1],'--cbe-3:'+v.cbe[2]); }
+  SCHED_COLORS.forEach(function(k){ if(s[k]) vars.push('--'+k+':'+s[k]); });
   if(s.navy) vars.push('--navy-2:'+mix(s.navy,'#ffffff',.1),'--navy-line:'+mix(s.navy,'#ffffff',.2));
   if(s.gold) vars.push('--gold-dark:'+shade(s.gold,-.2));
-  if(vars.length) o.push('html .sp-page.sp-page{'+vars.join(';')+'}');
-  if(s.font) o.push('html .sp-page.sp-page{font-family:'+fam(s.font)+'}');
+  if(vars.length) o.push(P+'{'+vars.join(';')+'}');
+  if(s.font) o.push(P+'{font-family:'+fam(s.font)+'}');
+  if(s.nameScale) o.push(P+' .sp-tb td.nm{font-size:min('+r1(4.5*s.nameScale/100)+'mm,calc(var(--rh)*.62));line-height:1.1}');
+  if(s.numW||s.nameW||s.chkW){ var q=schedCols(s); o.push(P+' .sp-tb col.c1{width:'+q.n+'%}',P+' .sp-tb col.c2{width:'+q.m+'%}',P+' .sp-tb col.c3,'+P+' .sp-tb col.c4{width:'+q.c+'%}',P+' .sp-tb col.c5{width:'+q.t+'%}'); }
   return o.join('\n');
 }
 function coverCss(c){
@@ -1333,6 +1413,7 @@ window.UIX={
   sync:sync, onChange:function(f){ S.listeners.push(f); },
   tr:tr, trHtml:trHtml, rescan:function(){ if(T.on) walk(document.body); },
   startPick:startPick, stopPick:stopPick, picking:function(){ return P.on; },
+  mainCss:mainCss, mainFit:mainFit, schedCols:schedCols, THEMES:THEMES, PAGE_MM:PAGE_MM, DEF:{numW:DEF_NUM_W,nameW:DEF_NAME_W,rowH:DEF_ROW_H,rows:DEF_ROWS}, MAIN_NUMS:MAIN_NUMS, SCHED_NUMS:SCHED_NUMS,
   cardCss:cardCss, cardText:function(k){ return (!safe&&S.cfg.card.texts[k])||''; },
   color:{mix:mix,shade:shade,lum:lum,contrast:contrast,onColor:onColor},
   CARD_TEXT_KEYS:CARD_TEXT_KEYS, FONT_UI:FONT_UI
@@ -1500,7 +1581,18 @@ if(!safe){
           <option value="minimal">مینیماڵ</option>
           <option value="zebra">ڕیزە ڕەنگاوڕەنگ</option>
           <option value="bold">پەڕگری تۆخ</option>
+          <option value="ocean">ئۆقیانوس</option>
+          <option value="emerald">زمرود (سەوز)</option>
+          <option value="royal">شاهانە (ئەرخەوانی)</option>
+          <option value="gold">زێڕین</option>
+          <option value="slate">گرافیتی</option>
+          <option value="crimson">سووری شکۆ</option>
+          <option value="sunset">ئاوابوون (پرتەقاڵی)</option>
+          <option value="ink">ڕەش و سپی (کەم مەرەکەب)</option>
+          <option value="double">چوارچێوەی دووانە</option>
+          <option value="pastel">نەرم (پاستێل)</option>
         </select>
+        <button type="button" class="btn ghost" id="sz-quick" style="display:none;height:38px" onclick="try{UIX_SETTINGS.goto('print')}catch(e){}" title="قەبارەی ناو، پانی خانەکان، بەرزی ڕیز و ثیمی خشتە">📐 قەبارە و ثیم</button>
       </div>
     </div>
     <div id="progress-container">دروستکردنی خشتەکان...</div>
@@ -1891,7 +1983,7 @@ let coverNote="";
 let digitsMain='en';
 const AR_DIG='٠١٢٣٤٥٦٧٨٩';
 const nd=n=>{ const t=String(n); return digitsMain==='ar'?t.replace(/\d/g,d=>AR_DIG[d]):t; };
-const NEED_SERVER='3.6.0';
+const NEED_SERVER='3.7.0';
 const verLt=(a,b)=>{ const x=String(a||'0').split('.').map(Number), y=String(b).split('.').map(Number); for(let i=0;i<3;i++){ const p=x[i]||0,q=y[i]||0; if(p!==q) return p<q; } return false; };
 
 /* ==========================================================================
@@ -1966,7 +2058,7 @@ function loadCover(){
   coverEnabled=localStorage.getItem('epu_cover')==='1';
   const ct=document.getElementById('cover-toggle'); if(ct) ct.checked=coverEnabled;
 }
-const TEMPLATES=['classic','epu','minimal','zebra','bold'];
+const TEMPLATES=['classic','epu','minimal','zebra','bold','ocean','emerald','royal','gold','slate','crimson','sunset','ink','double','pastel'];
 function setTemplate(t){
   if(!TEMPLATES.includes(t)) t='classic';
   const app=document.getElementById('app');
@@ -1974,7 +2066,14 @@ function setTemplate(t){
   localStorage.setItem('epu_template',t);
   const s=document.getElementById('tplSel'); if(s) s.value=t;
 }
-function loadTemplate(){ setTemplate(localStorage.getItem('epu_template')||'classic'); }
+function siteTheme(){ try{ const t=window.UIX&&UIX.cfg().print.main.theme; return TEMPLATES.includes(t)?t:''; }catch(e){ return ''; } }
+function loadTemplate(){ const d=localStorage.getItem('epu_template'); if(d) setTemplate(d); else setTemplateLive(siteTheme()||'classic'); }   // بێ هەڵبژاردنی ئامێر: ثیمی ماڵپەڕ (بێ پاشەکەوتکردن لە ئامێر)
+function setTemplateLive(t){   // تەنها نیشاندان (بێ پاشەکەوتکردنی هەڵبژاردنی ئامێر)
+  if(!TEMPLATES.includes(t)) t='classic';
+  const app=document.getElementById('app'); if(app){ TEMPLATES.forEach(x=>app.classList.remove('tpl-'+x)); app.classList.add('tpl-'+t); }
+  const s=document.getElementById('tplSel'); if(s) s.value=t;
+}
+try{ if(window.UIX) UIX.onChange(function(){ if(!localStorage.getItem('epu_template')) setTemplateLive(siteTheme()||'classic'); }); }catch(e){}
 function toggleNameRight(){
   const on=document.getElementById('right-toggle').checked;
   document.getElementById('app').classList.toggle('names-right',on);
@@ -2070,7 +2169,7 @@ async function afterLogin(){
   document.getElementById('tab-leave').style.display='inline-flex';
   document.getElementById('tab-sheet').style.display=(currentUser.isSuper||currentUser.allowSheetView||currentUser.allowSheetEdit)?'inline-flex':'none';
   document.getElementById('tab-audit').style.display=currentUser.isSuper?'inline-flex':'none';
-  { const ts=document.getElementById('tab-settings'); if(ts) ts.style.display=currentUser.isSuper?'inline-flex':'none'; }
+  { const ts=document.getElementById('tab-settings'); if(ts) ts.style.display=currentUser.isSuper?'inline-flex':'none'; const zq=document.getElementById('sz-quick'); if(zq) zq.style.display=currentUser.isSuper?'inline-flex':'none'; }
   try{ await reloadEmployees(); }catch(e){ toast(apiErr(e),'error'); }
   if(currentUser.isSuper){ try{ await loadAdmins(); renderAdminList(); }catch(e){} backupReminder(); }
   applyPermissions();
@@ -2339,6 +2438,34 @@ function buildAtt(withTitle,names,startIndex,endIndex,weekDate){
   h+=`</tbody></table>`;
   return h;
 }
+function mainRows(){ try{ const r=window.UIX&&UIX.cfg().print.main.rows; return r>=6&&r<=16?r:12; }catch(e){ return 12; } }
+/* ئەگەر ناوێک لە ستوونی ناو دەرچوو (گەورەکراو یان ستوونی بچووککراو) تێکستەکە بچووک دەبێتەوە — تەنها کاتێک خاوەن ڕێکخستنی قەبارەی خۆی بێت */
+function fitNameEls(names,on){   // هەروەها لە پێشبینینی «ڕێکخستنەکان» بەکار دێت
+  [].forEach.call(names,el=>{
+    el.style.removeProperty('--k'); el.classList.remove('nm-wrap'); if(!on) return;
+    const td=el.closest('td'); if(!td) return;
+    const cs=getComputedStyle(td), avail=td.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-4;
+    if(avail<=10) return;
+    const w=el.scrollWidth; if(w<=avail) return;
+    const fs=parseFloat(getComputedStyle(el).fontSize)||18, k=avail/w;
+    if(fs*k>=11){ el.style.setProperty('--k',k.toFixed(3)); return; }   // یەک دێڕ، ڕێک بەپێی پانی خانەکە
+    // ناوی زۆر درێژ لە ستوونێکی تەنگ: دوو دێڕ (بچووکترین نووسین ٨ پیکسێل) — هەرگیز لە خانەکە دەرناچێت
+    el.classList.add('nm-wrap');
+    const maxH=td.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-1;
+    for(let kk=1;kk>=8/fs-.001;kk-=.04){ el.style.setProperty('--k',kk.toFixed(3)); if(el.scrollWidth<=avail+.5&&el.offsetHeight<=maxH) break; }
+  });
+}
+function fitNames(){
+  try{
+    const m=window.UIX&&UIX.cfg().print.main, app=document.getElementById('app'); if(!app) return;
+    const names=app.querySelectorAll('.page>table.att .name-text');
+    const on=!!(m&&(m.nameScale||m.nameW||m.numW||m.rowH||m.rows));
+    const had=app.style.getPropertyValue('--page-zoom'); if(on) app.style.setProperty('--page-zoom','1');
+    fitNameEls(names,on);
+    if(on&&had) app.style.setProperty('--page-zoom',had); else if(on) app.style.removeProperty('--page-zoom');
+    if(on&&!had) fitPages();
+  }catch(e){}
+}
 function buildTable(names,startIndex,endIndex,weekDate){ return buildHead()+buildAtt(true,names,startIndex,endIndex,weekDate); }
 function generateSystem(){
   if(!currentUser||!currentUser.allowPdf||currentTab==='admin_panel') return;
@@ -2381,14 +2508,16 @@ function generateSystem(){
   }else{
     let d=new Date(start);
     while(d<=end){
-      const pages=Math.ceil(names.length/12);
+      const RPP=mainRows(), pages=Math.ceil(names.length/RPP);
       for(let p=0;p<pages;p++){
-        const page=div('page'); page.innerHTML=buildTable(names,p*12,(p+1)*12,d); app.appendChild(page);
+        const page=div('page'); page.innerHTML=buildTable(names,p*RPP,(p+1)*RPP,d); app.appendChild(page);
       }
       d.setDate(d.getDate()+7);
     }
   }
+  fitNames(); try{ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitNames); }catch(e){}
 }
+try{ if(window.UIX) UIX.onChange(function(){ if(document.querySelector('#app .page')) fitNames(); }); }catch(e){}
 
 /* ==========================================================================
    ڕێکەوت — ئەم هەفتەیە (یەکشەممە → پێنجشەممە)
@@ -4234,6 +4363,58 @@ window.EPU_SHEET={state:SH,buildPages,stagePrint,unstagePrint,counts};
   .uxs-trow{grid-template-columns:1fr}.uxs-grid.two{grid-template-columns:1fr}.uxs-bar .btn{flex:1 1 130px}
   .uxs-state{flex:0 0 100%}
 }
+
+/* ===== v3.7: ثیم و قەبارەی خشتە + پێشبینینی A4 ===== */
+.uxs-grid>*,.uxs-f,.uxs-crow{min-width:0}
+.uxs-crow .hx{min-width:0;width:100%}
+.uxs-ths{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:6px}
+.uxs-th{display:flex;flex-direction:column;gap:7px;align-items:stretch;padding:8px 8px 9px;border:2px solid var(--border);border-radius:12px;background:var(--surface);cursor:pointer;font-family:var(--font-ui);color:var(--text);transition:.15s}
+.uxs-th:hover{border-color:var(--gold);transform:translateY(-1px)}
+.uxs-th.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,154,46,.28);background:var(--gold-soft)}
+.uxs-th b{font-size:12px;font-weight:800;text-align:center;line-height:1.4}
+.mini{display:block;height:66px;border:2px solid var(--o,#0f1b2d);border-radius:4px;background:#fff;overflow:hidden;direction:ltr}
+.mini i{display:block;height:11px;border-bottom:1px solid var(--b,#99a);box-sizing:border-box}
+.mini .mh{background:var(--h,#f2f5fa);height:17px}
+.mini .mh::after{content:'';display:block;width:42%;height:3px;margin:6px auto 0;background:var(--hc,#0f1b2d);border-radius:2px;opacity:.9}
+.mini .mr.a{background:var(--a,transparent)}
+.mini.sch{border-color:var(--n);border-width:2px}
+.mini.sch .mh{background:var(--n);height:15px;border-bottom:0}
+.mini.sch .mh::after{background:#fff;margin-top:5px}
+.mini.sch .gl{height:3px;background:var(--g);border:0}
+.mini.sch .mr{border-bottom:1px solid var(--gr);height:9px}
+.mini.sch .mr.a{background:var(--z)}
+.mini.sch .ft{height:9px;background:var(--n);border:0;margin-top:auto}
+.mini.sch{display:flex;flex-direction:column}
+.uxs-pgwrap{position:relative;width:100%;overflow:hidden;border:1px solid var(--border-strong);border-radius:12px;background:#dfe5ee;min-height:60px}
+.uxs-pgbox,.uxs-spbox{position:absolute;top:0;right:0;transform-origin:top right}
+.uxs-pgbox{width:287mm}
+.uxs-paper{background:#fff;padding:6mm 22mm 6mm 6mm;box-sizing:border-box;width:287mm;direction:rtl;color:#0f1b2d;font-family:var(--font-doc)}
+.uxs-pg{width:259mm}
+.uxs-pg .sheet-head{margin-bottom:4px}
+.uxs-pg .sheet-head .crest svg{width:44px;height:44px}
+.uxs-pg table.att tbody td{height:11mm}
+.uxs-pg table.att th,.uxs-pg table.att td{padding:3px 6px;vertical-align:middle}
+.uxs-pg .name-text{font-size:19px;cursor:default;display:inline-block;white-space:nowrap;font-weight:bold}
+.uxs-pg .name-text:hover{background:none;text-decoration:none;color:#0f1b2d}
+.uxs-pg table.att thead th{font-size:13px}
+.uxs-pg .title-text{font-size:16px;padding:3px;cursor:default;display:block;font-weight:bold}
+.uxs-pg .title-text:hover{background:none;outline:none}
+.uxs-pg .day-name{font-size:12px}
+.uxs-pg table.att col.c-num{width:40px}
+.uxs-pg table.att col.c-name{width:290px}
+.uxs-pg table.att td.namecell{white-space:nowrap}
+.uxs-pg table.att{table-layout:fixed;width:100%}
+.uxs-spbox{width:287mm;direction:rtl}
+.uxs-spbox .sp-page{margin:0;box-shadow:none}
+.uxs-fit{margin-top:10px;font-size:12.5px;font-weight:800;border-radius:10px;padding:8px 11px;line-height:1.7}
+.uxs-fit.ok{background:rgba(13,148,136,.12);color:#0b6b62;border:1px solid rgba(13,148,136,.35)}
+.uxs-fit.bad{background:rgba(226,72,61,.12);color:#b42318;border:1px solid rgba(226,72,61,.4)}
+.uxs-info{margin-top:10px;font-size:12.5px;line-height:1.9;color:var(--text-muted);background:var(--surface-2);border:1px dashed var(--border-strong);border-radius:10px;padding:8px 11px}
+.uxs-info b{color:var(--text)}
+.uxs-warnt{color:#b45309;font-weight:800}
+.uxs-stick{align-self:start}
+@media(min-width:900px){.uxs-stick{position:sticky;top:calc(var(--topbar-h,60px) + 84px)}}
+@media(max-width:899px){.uxs-grid.two>.uxs-stick{order:-1;position:sticky;top:calc(var(--topbar-h,56px) + 76px);z-index:6;background:var(--surface);padding-bottom:8px}}
 @media print{#settings-container,#uxs-float{display:none !important}}
 </style>
 <script id="uix-settings">
@@ -4270,14 +4451,14 @@ function eff(mode,k){ return gp(D,'ui.colors.'+mode+'.'+k)||DEFS[D.preset==='209
 
 /* ---------------- بنکەی فۆرمەکان ---------------- */
 function fText(label,p,ph,cls){ return '<div class="uxs-f"><label>'+label+'</label><input type="text" data-p="'+p+'" data-t="s" class="'+(cls||'')+'" value="'+E(gp(D,p)||'')+'" placeholder="'+E(ph||'')+'"></div>'; }
-function seg(label,p,items){ var cur=gp(D,p)||''; return '<div class="uxs-f"><span class="uxs-lbl">'+label+'</span><div class="uxs-seg" data-seg="'+p+'">'+items.map(function(i){ return '<button type="button" data-v="'+i[0]+'" class="'+(cur===i[0]?'on':'')+'">'+i[1]+'</button>'; }).join('')+'</div></div>'; }
+function seg(label,p,items){ var cur=gp(D,p); cur=(cur==null?'':String(cur)); return '<div class="uxs-f"><span class="uxs-lbl">'+label+'</span><div class="uxs-seg" data-seg="'+p+'">'+items.map(function(i){ return '<button type="button" data-v="'+i[0]+'" class="'+(cur===i[0]?'on':'')+'">'+i[1]+'</button>'; }).join('')+'</div></div>'; }
 function colorRow(label,p,def){ var v=gp(D,p); return '<div class="uxs-crow'+(v?'':' unset')+'"><span class="nm">'+label+'</span><input type="color" data-p="'+p+'" data-t="c" value="'+(v||def)+'">'
   +'<input class="hx" type="text" data-hx="'+p+'" maxlength="7" value="'+(v||'')+'" placeholder="'+def+'"><button type="button" class="rs" data-reset="'+p+'" title="گەڕانەوە بۆ بنەڕەت">↺</button></div>'; }
 function fontSel(label,p){ var cur=gp(D,p)||'', known=FONTS.indexOf(cur)>=0;
   return '<div class="uxs-f"><label>'+label+'</label><select data-p="'+p+'" data-t="s"><option value="">بنەڕەت</option>'+FONTS.map(function(f){ return '<option'+(f===cur?' selected':'')+'>'+f+'</option>'; }).join('')+(cur&&!known?'<option selected>'+E(cur)+'</option>':'')+'</select>'
   +'<input type="text" class="uxs-in uxs-ltr" data-p="'+p+'" data-t="s" value="'+E(cur)+'" placeholder="یان ناوی فۆنتێکی تری Google Fonts بنووسە" style="height:36px;font-size:12.5px"></div>'; }
-function range(label,p,min,max,def,suf){ var v=gp(D,p); v=(v==null?def:v);
-  return '<div class="uxs-f"><span class="uxs-lbl">'+label+'</span><div class="uxs-range"><input type="range" data-p="'+p+'" data-t="n" data-def="'+def+'" min="'+min+'" max="'+max+'" value="'+v+'"><b id="rv-'+p.replace(/\./g,'-')+'">'+v+suf+'</b></div></div>'; }
+function range(label,p,min,max,def,suf,step,id){ var v=gp(D,p); v=(v==null?def:v);
+  return '<div class="uxs-f"><span class="uxs-lbl">'+label+'</span><div class="uxs-range"><input type="range" '+(id?'id="'+id+'" ':'')+'data-p="'+p+'" data-t="n" data-def="'+def+'" data-suf="'+suf+'" min="'+min+'" max="'+max+'" step="'+(step||1)+'" value="'+v+'"><b id="rv-'+p.replace(/\./g,'-')+'">'+v+suf+'</b></div></div>'; }
 function card(h,hint,body){ return '<div class="card"><h3>'+h+'</h3>'+(hint?'<p class="hint">'+hint+'</p>':'')+body+'</div>'; }
 
 /* ---------------- بەشەکان ---------------- */
@@ -4375,27 +4556,116 @@ function textsHtml(){
     +'<div class="uxs-tools" style="margin-top:10px"><label class="perm-check"><input type="checkbox" id="ix-mc"> لە هەموو شوێنێک (بەشێکی تێکست)</label><button type="button" class="btn ghost" id="ix-madd">➕ زیادکردن</button></div>')
    +card('📋 گۆڕانکارییە چالاکەکان <span class="uxs-pill" id="uxs-acount">'+D.texts.length+'</span>','',activeList());
 }
-function sheetPrev(){
-  var m=D.print.main||{}, v=[];
-  if(m.headBg) v.push('--att-head-bg:'+m.headBg); if(m.headColor) v.push('--att-head-color:'+m.headColor); if(m.line) v.push('--att-border:'+m.line); if(m.outer) v.push('--att-outer:'+m.outer); if(m.zebra) v.push('--att-row-alt:'+m.zebra);
-  var sc=(m.scale||100)/100, f=m.font?"font-family:'"+m.font+"',var(--font-doc);":'', ft=function(px){ return 'font-size:calc('+px+'px*'+sc+');'+f; };
-  var rows='';['ئەحمەد فائق عومەر','بەفراو عومەر','سامان ستار عەلی'].forEach(function(n,i){ rows+='<tr><td style="'+f+'">'+(i+1)+'</td><td class="namecell" style="text-align:right"><span class="name-text" style="'+ft(16)+'">'+n+'</span></td><td></td><td></td><td></td><td></td></tr>'; });
-  return '<div class="uxs-sheetp" style="'+v.join(';')+'"><div style="text-align:center;margin-bottom:6px;font-weight:bold;'+ft(15)+(m.titleColor?'color:'+m.titleColor+';':'')+'">ناونیشانی خشتە — نموونە</div>'
-   +'<table class="att"><colgroup><col class="c-num"><col class="c-name"><col><col><col><col></colgroup><thead><tr><th rowspan="2" style="'+ft(13)+'">ژ</th><th rowspan="2" style="'+ft(13)+'">ناو</th><th colspan="2" style="'+ft(13)+'">یەکشەممە</th><th colspan="2" style="'+ft(13)+'">دووشەممە</th></tr><tr><th style="'+ft(12)+'">هاتن</th><th style="'+ft(12)+'">ڕۆیشتن</th><th style="'+ft(12)+'">هاتن</th><th style="'+ft(12)+'">ڕۆیشتن</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+/* ---------------- خشتەی هاتن و ڕۆشتن: پێشبینینی لاپەڕەی A4 (هەمان CSS ی خشتەی ڕاستەقینە) ---------------- */
+var PX_MM=96/25.4;
+function nmv(){ return UX.norm(D).print.main; }
+function kd(n){ return String(n).replace(/\d/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+function sampleNames(n){
+  var out=[]; try{ var e=G('employees',null); if(e) ['contract','permanent','service'].forEach(function(k){ (e[k]||[]).forEach(function(x){ if(out.length<n&&x&&x.name) out.push(x.name); }); }); }catch(x){}
+  var S=['ئەحمەد فائق عومەر','بەفراو عومەر محەمەد','سامان ستار عەلی','شیلان کەریم ئەحمەد','دڵشاد محەمەد سەعید','ڕێبین حەمەد ڕەشید','نەژاد ئیبراهیم قادر','هێمن شوان ئەحمەد قادر','کوێستان عەبدوڵڵا','ئاراس محمود حسەن','بریار جەمال فەتاح','زانا ڕەحمان سابیر','لانە حەمەد','هاوڕێ سەلام محەمەد','ڤیان ئیسماعیل','شۆڕش ڕەسوڵ'];
+  while(out.length<n) out.push(S[out.length%S.length]); return out.slice(0,n);
+}
+function mainPrevInner(){
+  var nm=nmv(), rows=nm.rows||UX.DEF.rows, th=nm.theme||'classic', names=sampleNames(rows);
+  var nd=G('nd',kd), days=G('DAYS',['یەکشەممە','دووشەممە','سێشەممە','چوارشەممە','پێنجشەممە']), t0=new Date(); t0.setDate(t0.getDate()-t0.getDay());
+  var head='<div class="sheet-head"><div class="crest">'+(typeof emblemInline==='function'?emblemInline():'')+'<div class="lines"><div class="l1">'+E(G('uniName',''))+'</div><div class="l2">'+E(G('instName',''))+'</div></div></div>'+(G('showBadge',true)?'<div class="badge">بەشی: گرێبەست</div>':'')+'</div>';
+  var h='<table class="att"><colgroup><col class="c-num"><col class="c-name"><col><col><col><col><col><col><col><col><col><col></colgroup><thead>'
+    +'<tr><th colspan="12"><span class="title-text">'+E(G('reportTitle','')||G('DEFAULT_TITLE','خشتەی هاتن و ڕۆشتن'))+'</span></th></tr><tr><th rowspan="2">ژ</th><th rowspan="2">ناوی فەرمانبەر</th>';
+  for(var i=0;i<5;i++){ var d=new Date(t0); d.setDate(d.getDate()+i); h+='<th colspan="2"><span class="date-display"><span>'+nd(d.getDate())+'</span>/<span>'+nd(d.getMonth()+1)+'</span>/<span>'+nd(d.getFullYear())+'</span></span><br><span class="day-name">'+E(days[i])+'</span></th>'; }
+  h+='</tr><tr>'+'<th>هاتن</th><th>ڕۆیشتن</th>'.repeat(5)+'</tr></thead><tbody>';
+  names.forEach(function(n,i){ h+='<tr><td>'+nd(i+1)+'</td><td class="namecell"><span class="name-text">'+E(n)+'</span></td>'+'<td></td><td></td>'.repeat(5)+'</tr>'; });
+  return '<style id="uxs-pgcss">'+UX.mainCss(UX.norm(D),'.uxs-pg',true)+'</style><div class="uxs-pgbox" id="uxs-pgbox"><div class="uxs-paper"><div class="uxs-pg tpl-'+th+'" id="uxs-pg">'+head+h+'</tbody></table></div></div></div>';
+}
+function hasSizeNow(m){ return !!(m.nameScale||m.nameW||m.numW||m.rowH||m.rows); }
+function layMain(){
+  var w=$('uxs-pgwrap'), box=$('uxs-pgbox'), pg=$('uxs-pg'); if(!w||!box||!pg) return;
+  try{ fitNameEls(pg.querySelectorAll('.name-text'),hasSizeNow(nmv())); }catch(e){}
+  var pw=box.offsetWidth, k=Math.min(1,(w.clientWidth||pw)/pw);
+  box.style.transform='scale('+k+')'; w.style.height=Math.ceil(box.offsetHeight*k)+'px';
+  var hmm=pg.offsetHeight/PX_MM, q=UX.mainFit(nmv()), el=$('uxs-fitnow');
+  if(el){ var ok=hmm<=188; el.className='uxs-fit '+(ok?'ok':'bad'); el.textContent=(ok?'✔️ ':'⚠️ ')+'بەرزی ناوەڕۆکی لاپەڕە ≈ '+Math.round(hmm)+' ملم لە ١٨٨ ملمی بەردەست'+(ok?' — لە یەک لاپەڕەی A4 دەگونجێت.':' — لە لاپەڕەکە زیاد دەبێت! ژمارەی ناو یان بەرزی ڕیز کەم بکەرەوە.'); }
+}
+function updMainInfo(){
+  var q=UX.mainFit(nmv()), el=$('uxs-fitinfo'); if(!el) return;
+  var l=['خانەی هاتن / ڕۆشتن: پان <b>'+q.io+'</b> ملم · بەرز <b>'+q.row+'</b> ملم','ستوونی ناو: <b>'+q.name+'</b> ملم · ستوونی ژمارە: <b>'+q.num+'</b> ملم · نووسینی ناو ≈ <b>'+q.font+'</b> پیکسێل'];
+  if(q.clamped) l.push('<span class="uxs-warnt">⚠️ بەرزی ڕیزی داواکراو ('+q.want+' ملم) زۆرە بۆ '+q.rows+' ناو لە هەر لاپەڕەیەک؛ ئەوپەڕی ڕێگەپێدراو '+q.max+' ملمە و بەکار هێنرا، بۆ ئەوەی خشتەکە لە یەک لاپەڕەدا بمێنێتەوە. بۆ ڕیزی بەرزتر، ژمارەی ناو لە هەر لاپەڕەیەک کەم بکەرەوە.</span>');
+  el.innerHTML=l.join('<br>');
+  var io=$('ix-iow'); if(io&&document.activeElement!==io){ io.value=q.io; var iv=$('ix-iowv'); if(iv) iv.textContent=q.io+' ملم'; }
+}
+function refreshMain(){
+  var w=$('uxs-pgwrap'); if(!w) return;
+  w.innerHTML=mainPrevInner(); layMain(); updMainInfo();
+}
+/* ---------------- خشتەی دەوام: پێشبینین ---------------- */
+var CHECKSVG='<svg viewBox="0 0 24 24"><path d="M6.2 12.6l3.7 3.7 7.9-8.4" fill="none" stroke="#fff" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function schedPrevInner(){
+  var N=10, rh=(90/N).toFixed(2), names=sampleNames(N), notes=['','','بەیانی تەنها','','','ئێوارە تەنها','','','',''];
+  var rows=names.map(function(n,i){ var m=i%4!==3, e=i%3!==2; return '<tr><td class="n">'+kd(i+1)+'</td><td class="nm">'+E(n)+'</td><td><span class="sp-cb'+(m?' m':'')+'">'+(m?CHECKSVG:'')+'</span></td><td><span class="sp-cb'+(e?' e':'')+'">'+(e?CHECKSVG:'')+'</span></td><td class="nt">'+E(notes[i])+'</td></tr>'; }).join('');
+  return '<div class="uxs-spbox" id="uxs-spbox"><section class="sp-page" style="--rh:'+rh+'mm"><div class="sp-frame"><div class="sp-hdr"><div class="sp-side l"><img class="sp-bld" src="/sheet-building.svg" alt=""></div>'
+   +'<div class="sp-titles"><div class="sp-uni">'+E(G('uniName',''))+'</div><div class="sp-inst"><i></i><span>'+E(G('instName',''))+'</span><i></i></div></div><div class="sp-side r"><div class="sp-sep"></div><img class="sp-logo" src="/logo.png" alt=""></div></div>'
+   +'<div class="sp-banner"><div class="sp-hex"><span>خشتەی دەوامی فەرمانبەران</span></div></div><div class="sp-day"><i></i><div>ڕۆژ: یەکشەممە</div><i></i></div>'
+   +'<table class="sp-tb"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"></colgroup><thead><tr><th>ژ</th><th>ناو</th><th>بەیانی</th><th>ئێوارە</th><th>تێبینی</th></tr></thead><tbody>'+rows+'</tbody></table><div class="sp-sp"></div>'
+   +'<div class="sp-foot"><div class="sp-lead"><span>کۆی کارمەندانی دەوامدار</span><div class="sp-lbox">٨</div></div><div class="sp-cell"><b>بەیانی</b><div class="sp-box">٧</div></div><div class="sp-cell"><b>ئێوارە</b><div class="sp-box">٧</div></div><div class="sp-cell f"><b>هەردوو کات</b><div class="sp-box">٦</div></div></div>'
+   +'<svg class="sp-swoosh" viewBox="0 0 297 11" preserveAspectRatio="none"><path d="M0,11 L0,3.2 Q148.5,-2.4 297,3.2 L297,11 Z" fill="#0b1f3a"/><path d="M0,2.5 Q148.5,-3.1 297,2.5" fill="none" stroke="#c99a2e" stroke-width=".8"/></svg>'
+   +'<div class="sp-pn">لاپەڕە ١ لە ١</div></div></section></div>';
+}
+function laySched(){
+  var w=$('uxs-spwrap'), box=$('uxs-spbox'); if(!w||!box) return;
+  var pw=box.offsetWidth||1085, k=Math.min(1,(w.clientWidth||pw)/pw);
+  box.style.transform='scale('+k+')'; w.style.height=Math.ceil(box.offsetHeight*k)+'px';
+}
+function refreshSched(){
+  var w=$('uxs-spwrap'); if(!w) return; w.innerHTML=schedPrevInner(); laySched();
+  var q=UX.schedCols(UX.norm(D).print.sched), el=$('uxs-spinfo'); if(el) el.innerHTML='پانی ستوونەکان: ژمارە <b>'+q.n+'٪</b> · ناو <b>'+q.m+'٪</b> · بەیانی و ئێوارە هەریەکەیان <b>'+q.c+'٪</b> · تێبینی (باقی) <b>'+q.t+'٪</b>';
 }
 function coverPrev(){
   var v=ixVals(); return '<div class="page cover-page"><div class="cover-inner"><div class="cover-frame"><div class="cover-logo"></div><div class="cover-uni">'+E(v.uni)+'</div><div class="cover-inst">'+E(v.inst)+'</div><div class="cover-rule"></div><div class="cover-title">'+E(v.ct)+'</div><div class="cover-badge">بەشی: گرێبەست</div>'
     +(v.cs?'<div class="cover-sub">'+E(v.cs)+'</div>':'')+(v.cn?'<div class="cover-note">'+E(v.cn)+'</div>':'')+'</div></div></div>';
 }
 function ixVals(){ var g=function(i,d){ var e=$(i); return e?e.value:d; }; return {uni:g('ix-uni',G('uniName','')),inst:g('ix-inst',G('instName','')),ct:g('ix-ct',G('coverTitle','')),cs:g('ix-cs',G('coverSubtitle','')),cn:g('ix-cn',G('coverNote',''))}; }
+/* گەلەری ثیمەکان */
+function thumbMain(t){ return '<span class="mini" style="--o:'+t.outer+';--b:'+t.border+';--h:'+t.head+';--hc:'+t.headc+';--a:'+t.alt+'"><i class="mh"></i><i class="mr"></i><i class="mr a"></i><i class="mr"></i></span>'; }
+function thumbSched(v){ var n=v.navy||'#0b1f3a', g=v.gold||'#c99a2e', z=v.zebra||'#f4f7fc', gr=v.grid||'#cdd7e7';
+  return '<span class="mini sch" style="--n:'+n+';--g:'+g+';--z:'+z+';--gr:'+gr+'"><i class="mh"></i><i class="gl"></i><i class="mr"></i><i class="mr a"></i><i class="mr"></i><i class="ft"></i></span>'; }
+function gallery(kind){
+  var P=kind==='main'?D.print.main:D.print.sched, cur=P.theme||(kind==='main'?'classic':'default'), key=kind==='main'?'th':'sth';
+  return '<div class="uxs-ths">'+UX.THEMES[kind].map(function(t){
+    return '<button type="button" class="uxs-th'+(t.id===cur?' on':'')+'" data-'+key+'="'+t.id+'">'+(kind==='main'?thumbMain(t):thumbSched(t.v))+'<b>'+E(t.l)+'</b></button>'; }).join('')+'</div>';
+}
+function sizeSegs(){ return [['','بنەڕەت'],['1','١'],['2','٢'],['3','٣'],['4','٤']]; }
 function printHtml(){
-  var main=card('📄 خشتەی هاتن و ڕۆشتن (گرێبەست / هەمیشەیی / کارگوزار)','ئەگەر ڕەنگێک دابنێیت بەسەر تەمپلێتی هەڵبژێردراودا (کلاسیک، EPU...) زاڵ دەبێت. بەتاڵ = ڕەنگی تەمپلێتەکە.',
+  var nm=nmv(), q=UX.mainFit(nm), N=UX.DEF;
+  var themes=card('🎨 ثیمی خشتەی هاتن و ڕۆشتن','ثیمێک هەڵبژێرە — ڕەنگی سەرەوە، هێڵەکان و ڕیزەکان دەگۆڕێت (هەم لە شاشە هەم لە چاپ). ئەمە ثیمی بنەڕەتی هەموو ئامێرەکانە؛ ئەگەر ئامێرێک لە لاپەڕەی خشتە ثیمێکی تایبەتی خۆی هەڵبژاردبێت ئەوە دەمێنێتەوە. ڕەنگە تایبەتییەکان (لە خوارەوە) هەمیشە بەسەر ثیمەکەدا زاڵن.',
+    gallery('main'));
+  var size=card('📐 قەبارە و شێوەی خشتە','هەموو پێوانەکان سنووردارن بۆ ئەوەی هەر لاپەڕەیەک هەمیشە لە یەک A4 بمێنێتەوە و هیچ شتێک نەشێوێت. گۆڕانکارییەکان یەکسەر لە پێشبینینی لاپەڕە دەبینرێن.',
+    '<div class="uxs-grid two"><div>'
+    +range('ژمارەی ناو لە هەر لاپەڕەیەک','print.main.rows',6,16,N.rows,'',1)
+    +range('قەبارەی نووسینی ناوی فەرمانبەر','print.main.nameScale',60,200,100,'%',1)
+    +range('قەبارەی سەرستوونەکان (ناونیشان، بەروار، ڕۆژ)','print.main.headScale',70,140,100,'%',1)
+    +range('پانی ستوونی ناو','print.main.nameW',40,120,N.nameW,' ملم',.5)
+    +range('پانی ستوونی ژمارە (ژ)','print.main.numW',6,20,N.numW,' ملم',.5)
+    +'<div class="uxs-f"><span class="uxs-lbl">پانی هەر خانەیەکی هاتن / ڕۆشتن</span><div class="uxs-range"><input type="range" id="ix-iow" min="12" max="21" step=".5" value="'+q.io+'"><b id="ix-iowv">'+q.io+' ملم</b></div></div>'
+    +range('بەرزی ڕیز (خانەی هاتن / ڕۆشتن و ناو)','print.main.rowH',8,30,N.rowH,' ملم',.5)
+    +seg('ئەستووریی هێڵی ناو خشتە (پیکسێل)','print.main.lineW',sizeSegs())
+    +seg('ئەستووریی چوارچێوەی دەرەوە (پیکسێل)','print.main.outerW',sizeSegs().concat([['5','٥'],['6','٦']]))
+    +'<div class="uxs-info" id="uxs-fitinfo"></div><div class="uxs-fit" id="uxs-fitnow"></div>'
+    +'<div style="margin-top:10px"><button type="button" class="btn ghost" data-act="resetsize">↺ گەڕانەوەی قەبارەکان بۆ بنەڕەت</button></div></div>'
+    +'<div class="uxs-stick"><div class="uxs-lbl" style="margin-bottom:6px">پێشبینینی لاپەڕەی A4 (کە چاپ دەکرێت)</div><div class="uxs-pgwrap" id="uxs-pgwrap"></div></div></div>');
+  var main=card('📄 ڕەنگ و فۆنتی خشتەی هاتن و ڕۆشتن','ئەگەر ڕەنگێک دابنێیت بەسەر ثیمی هەڵبژێردراودا زاڵ دەبێت. بەتاڵ = ڕەنگی ثیمەکە.',
     '<div class="uxs-grid two"><div>'
     +colorRow('پشتی دێڕی سەرەوەی خشتە','print.main.headBg','#f2f5fa')+colorRow('ڕەنگی نووسینی دێڕی سەرەوە','print.main.headColor','#0f1b2d')+colorRow('هێڵەکانی ناو خشتە','print.main.line','#33465f')
-    +colorRow('چوارچێوەی دەرەوەی خشتە','print.main.outer','#0f1b2d')+colorRow('ڕیزی یەک‌لەدوای‌یەک (زیبرا)','print.main.zebra','#eef2f8')+colorRow('ڕەنگی ناونیشانی خشتە','print.main.titleColor','#0f1b2d')
-    +'<div class="uxs-grid" style="margin-top:12px">'+fontSel('فۆنتی خشتە','print.main.font')+range('قەبارەی نووسینی خشتە','print.main.scale',80,130,100,'%')+'</div></div>'
-    +'<div><div class="uxs-lbl" style="margin-bottom:6px">پێشبینین</div><div class="uxs-prev" id="uxs-sheetprev">'+sheetPrev()+'</div></div></div>');
-  var sch=card('🗓️ خشتەی دەوامی کارمەندان (چاپ)','ڕەنگ و فۆنتی خشتەی دەوام کاتێک پیشانی دەدرێت و چاپ دەکرێت. (بۆ بینینی ئەنجام بڕۆ بۆ «خشتەی دەوام».)',
+    +colorRow('چوارچێوەی دەرەوەی خشتە','print.main.outer','#0f1b2d')+colorRow('ڕیزی یەک‌لەدوای‌یەک (زیبرا)','print.main.zebra','#eef2f8')+colorRow('ڕەنگی ناونیشانی خشتە','print.main.titleColor','#0f1b2d')+'</div>'
+    +'<div>'+fontSel('فۆنتی خشتە','print.main.font')+range('قەبارەی گشتیی نووسینی خشتە','print.main.scale',80,130,100,'%')+'</div></div>');
+  var sTh=card('🗓️ ثیمی خشتەی دەوام','ثیمێک هەڵبژێرە بۆ خشتەی دەوامی کارمەندان (شاشە و چاپ). ڕەنگە تایبەتییەکان (لە خوارەوە) بەسەر ثیمەکەدا زاڵن.',gallery('sched'));
+  var sSize=card('📐 قەبارە و شێوەی خشتەی دەوام','قەبارەی نووسینی ناو و پانی ستوونەکان. بەرزی ڕیز و ژمارەی ڕیز لە هەر لاپەڕەیەک لە «خشتەی دەوام ← ⚙️ ڕێکخستن» دەگۆڕدرێت (٦ تا ١٤)؛ نووسینی ناو خۆکارانە لەگەڵ بەرزی ڕیز دەگونجێت.',
+    '<div class="uxs-grid two"><div>'
+    +range('قەبارەی نووسینی ناو','print.sched.nameScale',60,160,100,'%',1)
+    +range('پانی ستوونی ژمارە','print.sched.numW',4,16,8,'٪',1)
+    +range('پانی ستوونی ناو','print.sched.nameW',20,50,34,'٪',1)
+    +range('پانی ستوونی بەیانی و ئێوارە (هەریەکەیان)','print.sched.chkW',8,20,13,'٪',1)
+    +'<div class="uxs-info" id="uxs-spinfo"></div><div style="margin-top:10px"><button type="button" class="btn ghost" data-act="resetsched">↺ گەڕانەوەی قەبارەکان بۆ بنەڕەت</button></div></div>'
+    +'<div class="uxs-stick"><div class="uxs-lbl" style="margin-bottom:6px">پێشبینینی لاپەڕە</div><div class="uxs-pgwrap" id="uxs-spwrap"></div></div></div>');
+  var sch=card('🗓️ ڕەنگ و فۆنتی خشتەی دەوام','',
     '<div class="uxs-grid two"><div>'+colorRow('ڕەنگی سەرەکی (تۆخ)','print.sched.navy','#0b1f3a')+colorRow('ڕەنگی زێڕین','print.sched.gold','#c99a2e')+colorRow('ڕیزی یەک‌لەدوای‌یەک','print.sched.zebra','#f4f7fc')+colorRow('هێڵی خانەکان','print.sched.grid','#cdd7e7')+'</div>'
     +'<div>'+fontSel('فۆنتی خشتەی دەوام','print.sched.font')+'</div></div>');
   var cov=card('📘 لاپەڕەی بەرگ','ڕەنگ، فۆنت و قەبارەی لاپەڕەی بەرگ (پێشبینینی زیندوو لە لای ڕاست). تێکستی بەرگ لە بەشی «ناسنامە، لۆگۆ و بەرگ» دەگۆڕدرێت.',
@@ -4403,7 +4673,7 @@ function printHtml(){
     +colorRow('ناوی پەیمانگا','print.cover.inst','#a97f1e')+colorRow('ناونیشانی سەرەکی','print.cover.title','#0f1b2d')+colorRow('ژێرناونیشان و ساڵ','print.cover.sub','#334a6b')
     +'<div class="uxs-grid" style="margin-top:12px">'+fontSel('فۆنتی بەرگ','print.cover.font')+range('قەبارەی نووسین و لۆگۆی بەرگ','print.cover.scale',70,140,100,'%')+'</div></div>'
     +'<div><div class="uxs-lbl" style="margin-bottom:6px">پێشبینین</div><div class="uxs-prev" id="uxs-cover2">'+coverPrev()+'</div></div></div>');
-  return main+sch+cov;
+  return themes+size+main+sTh+sSize+sch+cov;
 }
 var SAMPLE={photo:'',empid:'EPU-1001',name:'ناوی نموونە',dept:'بەشی کۆمپیوتەر',bloodtype:'O+',specialty:'ئەندازیار',birthdate:'1990-05-05',nameEn:'Sample Name',deptEn:'Computer',specialtyEn:'Engineer',cardIssue:'2026-01-01',cardExpiry:'2030-01-01',mobile:'0750 000 0000'};
 var CARD_TXT=[['strip','ناسنامەی فەرمانبەر','نووسینی هێڵی ناوەڕاست (ڕووی پێشەوە)'],['lName','ناو:','پێشەوە: ناو'],['lDept','بەش:','پێشەوە: بەش'],['lBlood','گرووپی خوێن:','پێشەوە: گرووپی خوێن'],['lSpec','پسپۆری:','پێشەوە: پسپۆری'],['lBirth','بەرواری لەدایکبوون:','پێشەوە: لەدایکبوون'],
@@ -4451,6 +4721,7 @@ function renderBody(){
   var tk=$('ix-tk'); if(tk) tk.value=tf.k;
   var yd=$('ix-yd'); if(yd) yd.value='ar';
   if(sec==='ident') updCoverPrev(); if(sec==='colors') updContrast();
+  if(sec==='print'){ refreshMain(); refreshSched(); try{ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ if(sec==='print'){ layMain(); laySched(); } }); }catch(e){} }
 }
 function updBar(){
   var d=isDirty(), st=$('uxs-state'); if(st){ st.className='uxs-state'+(d?' dirty':''); st.lastChild.textContent=d?'گۆڕانکاری هەیە — هێشتا پاشەکەوت نەکراوە (ئەوەی دەیبینیت پێشبینینە)':'هەموو گۆڕانکارییەکان پاشەکەوتکراون'; }
@@ -4470,8 +4741,9 @@ function updContrast(){
 }
 function afterChange(p){
   if(p==='ui.font') { var fp=$('uxs-fp'); if(fp) fp.style.fontFamily=D.ui.font?"'"+D.ui.font+"',"+UX.FONT_UI:''; }
-  var rv=$('rv-'+String(p).replace(/\./g,'-')); if(rv){ var v=gp(D,p); rv.textContent=(v==null?rv.previousElementSibling.getAttribute('data-def'):v)+'%'; }
-  if(/^print\.main/.test(p)){ var s=$('uxs-sheetprev'); if(s) s.innerHTML=sheetPrev(); }
+  var rv=$('rv-'+String(p).replace(/\./g,'-')); if(rv){ var v=gp(D,p), ri=rv.previousElementSibling; rv.textContent=(v==null?ri.getAttribute('data-def'):v)+(ri.getAttribute('data-suf')||'%'); }
+  if(/^print\.main/.test(p)){ refreshMain(); }
+  if(/^print\.sched/.test(p)){ refreshSched(); }
   if(/^print\.cover/.test(p)){ var c=$('uxs-cover2'); if(c) c.innerHTML=coverPrev(); }
   if(/^card\./.test(p)){ clearTimeout(tmr); tmr=setTimeout(function(){ var w=$('uxs-cardprev'); if(w) w.innerHTML=cardPrev(); },120); }
   if(/^ui\.colors/.test(p)) updContrast();
@@ -4492,6 +4764,12 @@ function onInput(e){
     else if(ty==='c'){ sp(D,p,t.value.toLowerCase()); var row=t.closest('.uxs-crow'); if(row){ row.classList.remove('unset'); row.querySelector('.hx').value=t.value.toLowerCase(); } }
     else { sp(D,p,t.value); if(/font$/.test(p)) syncPair(p,t); }
     touch(); afterChange(p); return; }
+  if(t.id==='ix-iow'){
+    var num=nmv().numW||UX.DEF.numW, io=Number(t.value), nw=Math.max(40,Math.min(120,Math.round((UX.PAGE_MM-num-io*10)*2)/2));
+    sp(D,'print.main.nameW',nw===UX.DEF.nameW?undefined:nw);
+    var ns=host.querySelector('[data-p="print.main.nameW"]'); if(ns) ns.value=nw;
+    var iv=$('ix-iowv'); if(iv) iv.textContent=io+' ملم';
+    touch(); afterChange('print.main.nameW'); return; }
   var hx=t.getAttribute('data-hx');
   if(hx){ var row2=t.closest('.uxs-crow'), cc=row2.querySelector('input[type=color]');
     if(/^#[0-9a-fA-F]{6}$/.test(t.value)){ sp(D,hx,t.value.toLowerCase()); cc.value=t.value.toLowerCase(); row2.classList.remove('unset'); touch(); afterChange(hx); }
@@ -4516,6 +4794,11 @@ function onClick(e){
   var par=t.parentNode, g=par&&par.getAttribute&&par.getAttribute('data-seg');
   if(g){ sp(D,g,t.getAttribute('data-v')); [].forEach.call(par.children,function(b){ b.classList.toggle('on',b===t); }); touch(); return; }
   if(par&&par.getAttribute&&par.getAttribute('data-modeseg')){ cmode=t.getAttribute('data-v'); renderBody(); return; }
+  var th=t.getAttribute('data-th'), sth=t.getAttribute('data-sth');
+  if(th!==null||sth!==null){ var kind=th!==null?'main':'sched', id=th!==null?th:sth, base=kind==='main'?'classic':'default';
+    sp(D,'print.'+kind+'.theme',id===base?undefined:id);
+    [].forEach.call(t.parentNode.children,function(b){ b.classList.toggle('on',b===t); });
+    touch(); if(kind==='main') refreshMain(); else refreshSched(); return; }
   var pr=t.getAttribute('data-preset'); if(pr){ D.preset=pr; touch(); renderBody(); return; }
   var pl=t.getAttribute('data-pal'); if(pl!==null){ var P=PALS[+pl][1]; ['light','dark'].forEach(function(m){ D.ui.colors[m]=P?JSON.parse(JSON.stringify(P)):{}; }); touch(); renderBody(); return; }
   var rs=t.getAttribute('data-reset'); if(rs){ sp(D,rs,undefined); var row=t.closest('.uxs-crow'); if(row){ var cc=row.querySelector('input[type=color]'); cc.value=row.querySelector('.hx').getAttribute('placeholder'); row.querySelector('.hx').value=''; row.classList.add('unset'); } touch(); afterChange(rs); return; }
@@ -4574,9 +4857,14 @@ function startPick(){
 }
 async function act(a){
   if(a==='save'){ if(busy||!isDirty()) return; busy=true; updBar();
-    try{ var res=await API.put('/ui-config',{config:UX.norm(D)}); UX.commit(res.config); D=UX.clone(UX.saved()); toast_('ڕێکخستنەکان پاشەکەوتکران و بۆ هەموو ئامێرەکان جێبەجێ دەبن.','success'); }
-    catch(err){ var m=apiErr(err); if(/HTTP 404|Cannot PUT/.test(m)){ try{ staleServerWarn(true); }catch(e){} m='server.js ی سەر سێرڤەر کۆنە — وەشانی ٣.٦.٠ دابنێ.'; } toast_(m,'error'); }
+    try{ var oldTh=(UX.saved().print.main.theme||''), res=await API.put('/ui-config',{config:UX.norm(D)});
+      if((res.config&&res.config.print&&res.config.print.main&&res.config.print.main.theme||'')!==oldTh){ try{ localStorage.removeItem('epu_template'); }catch(e){} }
+      UX.commit(res.config); D=UX.clone(UX.saved());
+      try{ if(!localStorage.getItem('epu_template')) setTemplateLive(siteTheme()||'classic'); }catch(e){} toast_('ڕێکخستنەکان پاشەکەوتکران و بۆ هەموو ئامێرەکان جێبەجێ دەبن.','success'); }
+    catch(err){ var m=apiErr(err); if(/HTTP 404|Cannot PUT/.test(m)){ try{ staleServerWarn(true); }catch(e){} m='server.js ی سەر سێرڤەر کۆنە — وەشانی ٣.٧.٠ دابنێ.'; } toast_(m,'error'); }
     busy=false; renderBody(); updBar(); }
+  else if(a==='resetsize'){ ['nameScale','headScale','numW','nameW','rowH','rows','lineW','outerW'].forEach(function(k){ sp(D,'print.main.'+k,undefined); }); touch(); renderBody(); toast_('قەبارەکانی خشتە گەڕانەوە بۆ بنەڕەت (هێشتا پاشەکەوت نەکراوە).','info'); }
+  else if(a==='resetsched'){ ['nameScale','numW','nameW','chkW'].forEach(function(k){ sp(D,'print.sched.'+k,undefined); }); touch(); renderBody(); toast_('قەبارەکانی خشتەی دەوام گەڕانەوە بۆ بنەڕەت (هێشتا پاشەکەوت نەکراوە).','info'); }
   else if(a==='revert'){ D=UX.clone(UX.saved()); UX.revert(); renderBody(); updBar(); toast_('گەڕایەوە بۆ دوایین پاشەکەوتکراو.','info'); }
   else if(a==='resetall'){ if(!(await confirmDialog('گەڕاندنەوەی هەموو شتێک','هەموو ڕەنگ، فۆنت، تێکست و ڕێکخستنەکانی چاپ دەگەڕێنەوە بۆ ڕووکاری بنەڕەتی. (لە ڕەشنووسدا؛ دواتر پاشەکەوتی بکە.) بەردەوام دەبیت؟'))) return; D=UX.def(); touch(); renderBody(); }
   else if(a==='export'){ var blob=new Blob([JSON.stringify({epuUiConfig:1,exportedAt:new Date().toISOString(),config:UX.norm(D)},null,1)],{type:'application/json'}), u=URL.createObjectURL(blob), l=document.createElement('a'); l.href=u; l.download='epu-ui-settings-'+new Date().toISOString().slice(0,10)+'.json'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },1500); }
@@ -4595,7 +4883,8 @@ function open(){
   render();
   UX.sync().then(function(){ if(!isDirty()&&host.style.display==='block'){ D=UX.clone(UX.saved()); renderBody(); updBar(); } });
 }
-window.UIX_SETTINGS={open:open,dirty:isDirty};
+function goto(s){ if(s) sec=s; try{ switchTab('settings_panel'); }catch(e){} }
+window.UIX_SETTINGS={open:open,dirty:isDirty,goto:goto};
 document.addEventListener('click',function(){ setTimeout(function(){ if(D) updBar(); },60); },true);
 })();
 </script>
